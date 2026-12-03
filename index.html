@@ -1163,12 +1163,26 @@ async function analyzePhoto() {
             },
             {
               type: 'text',
-              text: `You are a nutrition expert analyzing a food photo. Identify every distinct food item visible. For each item, estimate the portion size. Reply ONLY with a JSON array, no other text. Format:
+              text: `You are a nutrition expert analyzing a food photo. Your job is to identify foods AND read nutrition labels when visible.
+
+IMPORTANT RULES:
+1. If you can see a Nutrition Facts label, READ IT DIRECTLY — use those exact numbers. Do NOT estimate or look up a generic.
+2. If no label is visible, identify the food and estimate the portion size for a USDA lookup.
+
+Reply ONLY with a JSON array, no other text:
 [
-  {"food": "food name simple enough to search USDA database", "portion_g": estimated_grams_as_number, "portion_label": "human readable like '1 cup' or '6 oz'"},
-  ...
+  {
+    "food": "food name",
+    "portion_label": "human readable portion e.g. '1 shake (11 fl oz)' or '6 oz'",
+    "portion_g": estimated_grams_as_number,
+    "label_data": null OR {"cal": X, "prot": X, "carb": X, "fat": X} if you read a Nutrition Facts label,
+    "source": "label" or "estimate"
+  }
 ]
-Be specific but use common names (e.g. "chicken breast" not "poultry protein"). Estimate portions conservatively for cardiac health.`
+
+If reading a label: set label_data to the exact per-serving values and source to "label".
+If estimating: set label_data to null and source to "estimate".
+Be conservative with portions for cardiac health. Use the serving size shown on any label.`
             }
           ]
         }]
@@ -1185,12 +1199,33 @@ Be specific but use common names (e.g. "chicken breast" not "poultry protein"). 
 
     if (!foods.length) throw new Error('No foods detected in photo');
 
-    document.getElementById('photoStatus').innerHTML = `<div class="photo-status">🔍 Found ${foods.length} food item${foods.length > 1 ? 's' : ''}. Looking up nutrition data...</div>`;
+    const labelCount = foods.filter(f => f.source === 'label').length;
+    const estimateCount = foods.length - labelCount;
+    let statusMsg = `🔍 Found ${foods.length} food item${foods.length > 1 ? 's' : ''}.`;
+    if (labelCount > 0) statusMsg += ` Reading ${labelCount} nutrition label${labelCount > 1 ? 's' : ''} directly.`;
+    if (estimateCount > 0) statusMsg += ` Looking up ${estimateCount} item${estimateCount > 1 ? 's' : ''} in USDA database.`;
+    document.getElementById('photoStatus').innerHTML = `<div class="photo-status">${statusMsg}</div>`;
 
-    // Step 2: USDA lookup for each food
+    // Step 2: Use label data directly OR do USDA lookup
     const results = [];
     for (const item of foods) {
       try {
+        // If Claude read a nutrition label, use those exact numbers
+        if (item.source === 'label' && item.label_data) {
+          results.push({
+            name: item.food,
+            portion: item.portion_label,
+            portion_g: item.portion_g,
+            cal: Math.round(item.label_data.cal || 0),
+            prot: Math.round((item.label_data.prot || 0) * 10) / 10,
+            carb: Math.round((item.label_data.carb || 0) * 10) / 10,
+            fat: Math.round((item.label_data.fat || 0) * 10) / 10,
+            source: '📋 From label',
+          });
+          continue;
+        }
+
+        // Otherwise look up in USDA database
         const url = `https://api.nal.usda.gov/fdc/v1/foods/search?api_key=${CONFIG.USDA_KEY}&query=${encodeURIComponent(item.food)}&pageSize=1&dataType=Foundation,SR%20Legacy,Branded`;
         const usdaResp = await fetch(url);
         const usdaData = await usdaResp.json();
@@ -1203,19 +1238,17 @@ Be specific but use common names (e.g. "chicken breast" not "poultry protein"). 
           const factor = item.portion_g / 100;
           results.push({
             name: item.food,
-            usdaName: food.description,
             portion: item.portion_label,
             portion_g: item.portion_g,
             cal: Math.round(cal100 * factor),
             prot: Math.round(prot100 * factor * 10) / 10,
             carb: Math.round(carb100 * factor * 10) / 10,
             fat: Math.round(fat100 * factor * 10) / 10,
+            source: '🔍 USDA database',
           });
         } else {
-          // Fallback: Claude's estimate when USDA has no match
           results.push({
             name: item.food,
-            usdaName: item.food,
             portion: item.portion_label,
             portion_g: item.portion_g,
             cal: 0, prot: 0, carb: 0, fat: 0,
@@ -1257,6 +1290,7 @@ function renderPhotoResults(results) {
       <div class="pfi-macros">
         <span>📏 ${item.portion}</span>
         ${item.noData ? '<span style="color:var(--amber)">No USDA match</span>' : `<span>P: ${item.prot}g</span><span>C: ${item.carb}g</span><span>F: ${item.fat}g</span>`}
+        ${item.source ? `<span style="color:var(--green);font-size:0.72rem;opacity:0.85">${item.source}</span>` : ''}
       </div>
       ${item.noData ? '' : `<button class="pfi-add-btn" onclick="addPhotoFoodToMeal(${idx})">+ Add to ${photoTarget.mealId?.charAt(0).toUpperCase() + (photoTarget.mealId?.slice(1)||'')}</button>`}
     </div>`;
