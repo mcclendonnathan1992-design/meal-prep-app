@@ -394,6 +394,9 @@ const CONFIG = {
   USDA_KEY: 'q7TgNbtgNN6gLz7B8H9zCtjzTknnKfzCJHHCdBkD',
   CLAUDE_KEY: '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',
   CLAUDE_MODEL: 'claude-opus-4-5',
+  // After deploying your Cloudflare Worker, paste its URL here:
+  // e.g. 'https://meal-ai-proxy.YOUR-SUBDOMAIN.workers.dev'
+  PROXY_URL: '',
 };
 
 // ===================== MEAL DATA =====================
@@ -943,14 +946,16 @@ ${totals ? `Current day (${currentDay}): ${totals.cal} cal, ${totals.prot}g prot
 Give practical, specific, cardiac-safe meal advice. Keep responses concise and actionable. When suggesting meals, give exact portions and estimated calories/protein. Never suggest anything that could stress his heart or conflict with Entresto (avoid very high sodium, excessive caffeine, or NSAIDs).`;
 
   try {
-    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+    // Calls go through a Cloudflare Worker proxy (CORS-safe)
+    // Update PROXY_URL in CONFIG after deploying your worker
+    const proxyUrl = CONFIG.PROXY_URL || 'https://api.anthropic.com/v1/messages';
+    const headers = CONFIG.PROXY_URL
+      ? { 'Content-Type': 'application/json', 'Authorization': `Bearer ${CONFIG.CLAUDE_KEY}` }
+      : { 'Content-Type': 'application/json', 'x-api-key': CONFIG.CLAUDE_KEY, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-allow-browser-sidecall': 'true' };
+
+    const resp = await fetch(proxyUrl, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': CONFIG.CLAUDE_KEY,
-        'anthropic-version': '2023-06-01',
-        'anthropic-dangerous-allow-browser-sidecall': 'true',
-      },
+      headers,
       body: JSON.stringify({
         model: CONFIG.CLAUDE_MODEL,
         max_tokens: 600,
