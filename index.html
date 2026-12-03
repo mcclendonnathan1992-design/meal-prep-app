@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Mark's Meal Prep</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap">
+<style>
+/* === DESIGN TOKENS === */
+/* Layout: Tab-based week view with daily meal cards, macro summary row, and gear section */
+:root {
+  --bg: #0f1117;
+  --bg2: #161b27;
+  --bg3: #1e2535;
+  --card: #232b3e;
+  --card2: #2a3350;
+  --border: #2e3a56;
+  --fg: #e8edf8;
+  --fg2: #9ba8c5;
+  --fg3: #6b7a9e;
+
+  --green: #22c55e;
+  --green-bg: #14291f;
+  --blue: #3b82f6;
+  --blue-bg: #0f1f38;
+  --amber: #f59e0b;
+  --amber-bg: #2a1d07;
+  --red: #ef4444;
+  --red-bg: #2a1010;
+  --purple: #a855f7;
+  --purple-bg: #1e102e;
+  --teal: #14b8a6;
+  --teal-bg: #0a1f1e;
+
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f0f4fc;
+    --bg2: #ffffff;
+    --bg3: #e8edf8;
+    --card: #ffffff;
+    --card2: #f0f4fc;
+    --border: #d0d9f0;
+    --fg: #0f1117;
+    --fg2: #3a4a6e;
+    --fg3: #7a8aae;
+    --green-bg: #e8faf0;
+    --blue-bg: #e8f1ff;
+    --amber-bg: #fff8e8;
+    --red-bg: #fff0f0;
+    --purple-bg: #f5eeff;
+    --teal-bg: #e8faf8;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f0f4fc;
+  --bg2: #ffffff;
+  --bg3: #e8edf8;
+  --card: #ffffff;
+  --card2: #f0f4fc;
+  --border: #d0d9f0;
+  --fg: #0f1117;
+  --fg2: #3a4a6e;
+  --fg3: #7a8aae;
+  --green-bg: #e8faf0;
+  --blue-bg: #e8f1ff;
+  --amber-bg: #fff8e8;
+  --red-bg: #fff0f0;
+  --purple-bg: #f5eeff;
+  --teal-bg: #e8faf8;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 32px;
+}
+
+/* HEADER */
+.header {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 0 0;
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 10;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg2);
+  z-index: 11;
+}
+
+.header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 max(16px, env(safe-area-inset-left, 0px));
+}
+
+.header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.header-title h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: -0.5px;
+}
+.header-title p {
+  font-size: 13px;
+  color: var(--fg3);
+  margin-top: 2px;
+}
+
+.target-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.pill-cal { background: var(--amber-bg); color: var(--amber); }
+.pill-prot { background: var(--green-bg); color: var(--green); }
+.pill-water { background: var(--blue-bg); color: var(--blue); }
+
+/* DAY TABS */
+.day-tabs {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.day-tabs::-webkit-scrollbar { display: none; }
+
+.day-tab {
+  flex-shrink: 0;
+  padding: 10px 14px;
+  border: none;
+  background: none;
+  color: var(--fg3);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+.day-tab:hover { color: var(--fg2); }
+.day-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+/* PREP TAB */
+.prep-tab {
+  margin-left: auto;
+  color: var(--purple) !important;
+}
+.prep-tab.active {
+  color: var(--purple) !important;
+  border-bottom-color: var(--purple) !important;
+}
+
+/* MAIN CONTENT */
+.main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-top: 24px;
+}
+
+/* DAY PANEL */
+.day-panel { display: none; }
+.day-panel.active { display: block; }
+
+/* DAILY SUMMARY BAR */
+.daily-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.summary-tile {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  text-align: center;
+}
+.summary-tile .val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.summary-tile .lbl {
+  font-size: 11px;
+  color: var(--fg3);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-top: 3px;
+}
+.tile-cal .val { color: var(--amber); }
+.tile-prot .val { color: var(--green); }
+.tile-carb .val { color: var(--blue); }
+.tile-fat .val { color: var(--purple); }
+
+/* MEAL CARDS */
+.meal-section {
+  margin-bottom: 16px;
+}
+
+.meal-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.meal-label .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.meal-label .dot-lunch { background: var(--teal); }
+.meal-label .dot-dinner { background: var(--purple); }
+.meal-label .dot-shake { background: var(--green); }
+
+.meal-label .time {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--fg3);
+}
+.meal-label .cal-badge {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--amber);
+  background: var(--amber-bg);
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.meal-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.meal-card-header {
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.meal-card-header h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--fg);
+}
+.meal-card-header .meal-desc {
+  font-size: 13px;
+  color: var(--fg2);
+  margin-top: 3px;
+}
+
+.meal-items {
+  padding: 12px 16px;
+}
+.meal-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13.5px;
+  gap: 12px;
+}
+.meal-item:last-child { border-bottom: none; }
+.meal-item .item-name { color: var(--fg2); flex: 1; min-width: 0; }
+.meal-item .item-portion { color: var(--fg3); font-size: 12px; white-space: nowrap; }
+.meal-item .item-cal {
+  font-weight: 600;
+  color: var(--amber);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.meal-macros {
+  background: var(--card2);
+  padding: 10px 16px;
+  display: flex;
+  gap: 16px;
+  border-top: 1px solid var(--border);
+}
+.macro-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+.macro-item .m-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.macro-item .m-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--fg3); }
+.m-prot { color: var(--green); }
+.m-carb { color: var(--blue); }
+.m-fat  { color: var(--purple); }
+.m-cal  { color: var(--amber); }
+
+/* WATER TRACKER */
+.water-row {
+  background: var(--blue-bg);
+  border: 1px solid rgba(59,130,246,0.25);
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.water-icon { font-size: 20px; }
+.water-text { flex: 1; }
+.water-text strong { color: var(--blue); font-size: 14px; }
+.water-text p { font-size: 12px; color: var(--fg3); }
+.water-glasses {
+  display: flex;
+  gap: 4px;
+}
+.glass-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(59,130,246,0.25);
+  border: 1px solid rgba(59,130,246,0.4);
+}
+
+/* NOTES CARD */
+.notes-card {
+  background: var(--green-bg);
+  border: 1px solid rgba(34,197,94,0.2);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--fg2);
+}
+.notes-card strong { color: var(--green); display: block; margin-bottom: 4px; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; }
+.notes-card ul { padding-left: 16px; }
+.notes-card li { margin-bottom: 4px; }
+
+/* ALERT CARD */
+.alert-card {
+  background: var(--red-bg);
+  border: 1px solid rgba(239,68,68,0.2);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--fg2);
+}
+.alert-card strong { color: var(--red); display: block; margin-bottom: 4px; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; }
+
+/* PREP PANEL */
+.prep-section { margin-bottom: 24px; }
+.prep-section h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fg);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.batch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.batch-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.batch-card .bc-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.batch-card .bc-icon { font-size: 20px; }
+.batch-card .bc-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--fg);
+}
+.batch-card .bc-yield { font-size: 11px; color: var(--fg3); }
+.batch-card .bc-steps { font-size: 13px; color: var(--fg2); }
+.batch-card .bc-steps li { margin-bottom: 5px; padding-left: 4px; }
+.batch-card .bc-tip {
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: var(--bg3);
+  border-radius: 7px;
+  font-size: 12px;
+  color: var(--fg3);
+}
+
+/* PRODUCT RECS */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.product-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+.product-card .prod-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--fg);
+  margin-bottom: 4px;
+}
+.product-card .prod-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.prod-stars { color: var(--amber); font-size: 13px; letter-spacing: 1px; }
+.prod-score { font-size: 12px; color: var(--fg3); }
+.product-card .prod-why {
+  font-size: 13px;
+  color: var(--fg2);
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+.product-card .prod-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.prod-spec {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--fg2);
+}
+.prod-spec .spec-check { color: var(--green); font-weight: 700; }
+.product-card .prod-price {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--green);
+}
+.product-card .prod-link {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 14px;
+  background: var(--blue);
+  color: white;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.product-card .prod-link:hover { background: var(--accent-hover); }
+
+/* PREP TIPS */
+.prep-tips {
+  background: var(--purple-bg);
+  border: 1px solid rgba(168,85,247,0.2);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 16px;
+}
+.prep-tips h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--purple);
+  margin-bottom: 10px;
+}
+.prep-tips .tip-item {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--fg2);
+}
+.tip-num {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(168,85,247,0.2);
+  color: var(--purple);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* SECTION DIVIDER */
+.section-sep {
+  height: 1px;
+  background: var(--border);
+  margin: 24px 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .daily-summary { grid-template-columns: repeat(2, 1fr); }
+  .product-grid, .batch-grid { grid-template-columns: 1fr; }
+  .header-top { flex-direction: column; gap: 8px; }
+  .target-pills { justify-content: flex-start; }
+  .summary-tile .val { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="header-title">
+        <h1>Mark's Meal Prep</h1>
+        <p>Week of Dec 7 — Dec 13, 2026 · 100 lb Journey</p>
+      </div>
+      <div class="target-pills">
+        <span class="pill pill-cal">🔥 1,500 cal/day</span>
+        <span class="pill pill-prot">💪 150g protein</span>
+        <span class="pill pill-water">💧 100 oz water</span>
+      </div>
+    </div>
+    <div class="day-tabs" role="tablist">
+      <button class="day-tab active" onclick="showDay('sun')" role="tab">☀️ Sun Prep</button>
+      <button class="day-tab" onclick="showDay('mon')" role="tab">Mon</button>
+      <button class="day-tab" onclick="showDay('tue')" role="tab">Tue</button>
+      <button class="day-tab" onclick="showDay('wed')" role="tab">Wed</button>
+      <button class="day-tab" onclick="showDay('thu')" role="tab">Thu</button>
+      <button class="day-tab" onclick="showDay('fri')" role="tab">Fri</button>
+      <button class="day-tab" onclick="showDay('sat')" role="tab">Sat</button>
+      <button class="day-tab prep-tab" onclick="showDay('gear')" role="tab">🛒 Gear</button>
+    </div>
+  </div>
+</header>
+
+<div class="main">
+
+<!-- ===== SUNDAY PREP ===== -->
+<div id="panel-sun" class="day-panel active">
+  <div class="prep-section">
+    <h2>Sunday Meal Prep Plan</h2>
+
+    <div class="prep-tips">
+      <h3>🗓️ The Golden Rule</h3>
+      <div class="tip-item"><span class="tip-num">1</span>Cook everything today. Portion into individual containers tonight. Done.</div>
+      <div class="tip-item"><span class="tip-num">2</span>Label each container with the day + meal. No guesswork, no overeating.</div>
+      <div class="tip-item"><span class="tip-num">3</span>Grab-and-go all week = no decisions = no slip-ups.</div>
+      <div class="tip-item"><span class="tip-num">4</span>8 PM kitchen cutoff stays in effect every night.</div>
+    </div>
+
+    <div style="height: 20px;"></div>
+    <div class="batch-grid">
+
+      <div class="batch-card">
+        <div class="bc-header">
+          <span class="bc-icon">🍤</span>
+          <div>
+            <div class="bc-name">Shrimp Salad (Rated 9.5/10)</div>
+            <div class="bc-yield">Makes 5 portions (Mon–Fri lunch)</div>
+          </div>
+        </div>
+        <ul class="bc-steps">
+          <li>2 lbs raw shrimp, boiled 2 min, chilled</li>
+          <li>4 cups mixed greens per container</li>
+          <li>1 cup cucumber (sliced)</li>
+          <li>½ cup cherry tomatoes</li>
+          <li>¼ cup red onion</li>
+          <li>2 tbsp feta per portion</li>
+          <li>Store dressing separate (1.5 tbsp Italian)</li>
+        </ul>
+        <div class="bc-tip">💡 Portion shrimp into 5 containers (5–6 oz each). Layer veggies on top. Feta in a small bag. Dressing in a small container or buy individual packets.</div>
+      </div>
+
+      <div class="batch-card">
+        <div class="bc-header">
+          <span class="bc-icon">🦃</span>
+          <div>
+            <div class="bc-name">Ground Turkey + Veggie Bowls</div>
+            <div class="bc-yield">Makes 5 portions (Mon–Fri dinner protein)</div>
+          </div>
+        </div>
+        <ul class="bc-steps">
+          <li>2.5 lbs 93% lean ground turkey</li>
+          <li>Season: garlic powder, cumin, paprika, salt</li>
+          <li>Brown in batches, drain any fat</li>
+          <li>Roast veggies: broccoli, bell pepper, zucchini</li>
+          <li>400°F, 20 min, olive oil spray + salt</li>
+        </ul>
+        <div class="bc-tip">💡 Portion 5 oz turkey + 1 cup roasted veggies per container. Dinner base for 5 nights — add sides as planned below.</div>
+      </div>
+
+      <div class="batch-card">
+        <div class="bc-header">
+          <span class="bc-icon">🥣</span>
+          <div>
+            <div class="bc-name">Vitality Cereal + Almond Milk</div>
+            <div class="bc-yield">Pre-measured (Mon/Wed/Fri breakfast)</div>
+          </div>
+        </div>
+        <ul class="bc-steps">
+          <li>¾ cup cereal per bag (measured tonight)</li>
+          <li>Store in 3 small bags or containers</li>
+          <li>Grab unsweetened almond milk from fridge</li>
+          <li>Add protein shake morning of</li>
+        </ul>
+        <div class="bc-tip">💡 Pre-measuring prevents "one more handful." Keeps breakfast honest every time.</div>
+      </div>
+
+      <div class="batch-card">
+        <div class="bc-header">
+          <span class="bc-icon">🥚</span>
+          <div>
+            <div class="bc-name">Hard Boiled Eggs</div>
+            <div class="bc-yield">12 eggs (Tue/Thu/Sat breakfast)</div>
+          </div>
+        </div>
+        <ul class="bc-steps">
+          <li>Boil 12 eggs (12 min from cold water)</li>
+          <li>Ice bath 10 min, peel all tonight</li>
+          <li>Store 4 eggs in 3 labeled containers</li>
+          <li>Grab 4 each breakfast day</li>
+        </ul>
+        <div class="bc-tip">💡 Peeled eggs last 5 days in the fridge in an airtight container. Fast, high-protein, zero prep in the morning.</div>
+      </div>
+
+      <div class="batch-card">
+        <div class="bc-header">
+          <span class="bc-icon">🫙</span>
+          <div>
+            <div class="bc-name">Protein Shake Mix-Ins</div>
+            <div class="bc-yield">Prep bags for 7 shakes</div>
+          </div>
+        </div>
+        <ul class="bc-steps">
+          <li>7 small bags: 1.5 frozen banana chunks each</li>
+          <li>7 small bags: 1 tbsp peanut butter (measure tonight)</li>
+          <li>Store banana bags in freezer</li>
+          <li>Elevation protein powder ready on counter</li>
+        </ul>
+        <div class="bc-tip">💡 Grab a banana bag + PB bag every morning. Blend with 8 oz unsweetened almond milk + 1 scoop protein. Done in 2 minutes.</div>
+      </div>
+
+      <div class="batch-card">
+        <div class="bc-header">
+          <span class="bc-icon">🫛</span>
+          <div>
+            <div class="bc-name">Sat Dinner: Turkey Chili</div>
+            <div class="bc-yield">Makes 2 big portions (Sat + bonus)</div>
+          </div>
+        </div>
+        <ul class="bc-steps">
+          <li>1 lb ground turkey browned</li>
+          <li>1 can kidney beans, 1 can chili beans</li>
+          <li>1 can diced tomatoes, green pepper, white onion</li>
+          <li>Chili powder, cumin, garlic, salt</li>
+          <li>Simmer 25 min</li>
+        </ul>
+        <div class="bc-tip">⚠️ Portion into 1.5 cup servings in individual containers. NO cornbread this week — try 1 piece max if you must, NOT 4.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="prep-section">
+    <h2>🛒 Sunday Grocery List</h2>
+    <div class="batch-card" style="max-width: 500px;">
+      <ul class="bc-steps" style="list-style: none; padding: 0;">
+        <li style="display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);"><span style="color:var(--green);font-weight:700;">✓</span> <span>2 lbs raw shrimp (frozen bag)</span></li>
+        <li style="display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);"><span style="color:var(--green);font-weight:700;">✓</span> <span>2.5 lbs 93% lean ground turkey × 2 packs</span></li>
+        <li style="display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);"><span style="color:var(--green);font-weight:700;">✓</span> <span>12 eggs</span></li>
+        <li style="display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);"><span style="color:var(--green);font-weight:700;">✓</span> <span>Mixed greens (large container)</span></li>
+        <li style="display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);"><span style="color:var(--green);font-weight:700;">✓</span> <span>Cucumber, cherry tomatoes, red onion</span></li>
+        <li style="display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);"><span style="color:var(--green);font-weight:700;">✓</span> <span>Feta cheese crumbles (small container)</span></li>
+        <li style="display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);"><span style="color:var(--green);font-weight:700;">✓</span> <span>Broccoli, bell pepper, zucchini (roasting veggies)</span></li>
+        <li style="display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);"><span style="color:var(--green);font-weight:700;">✓</span> <span>Frozen bananas (or 7 fresh bananas)</span></li>
+        <li style="display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);"><span style="color:var(--green);font-weight:700;">✓</span> <span>Vitality cereal (if low)</span></li>
+        <li style="display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);"><span style="color:var(--green);font-weight:700;">✓</span> <span>Unsweetened almond milk (64 oz)</span></li>
+        <li style="display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);"><span style="color:var(--green);font-weight:700;">✓</span> <span>Elevation protein powder (if low)</span></li>
+        <li style="display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);"><span style="color:var(--green);font-weight:700;">✓</span> <span>Peanut butter (natural, no sugar)</span></li>
+        <li style="display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);"><span style="color:var(--green);font-weight:700;">✓</span> <span>Brown rice or protein noodles (for dinner sides)</span></li>
+        <li style="display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);"><span style="color:var(--green);font-weight:700;">✓</span> <span>Italian dressing (light), individual packets ideal</span></li>
+        <li style="display:flex;gap:8px;padding:5px 0;"><span style="color:var(--green);font-weight:700;">✓</span> <span>Canned beans + tomatoes for chili (Sat)</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MONDAY ===== -->
+<div id="panel-mon" class="day-panel">
+  <div class="daily-summary">
+    <div class="summary-tile tile-cal"><div class="val">1,490</div><div class="lbl">Calories</div></div>
+    <div class="summary-tile tile-prot"><div class="val">153g</div><div class="lbl">Protein</div></div>
+    <div class="summary-tile tile-carb"><div class="val">98g</div><div class="lbl">Carbs</div></div>
+    <div class="summary-tile tile-fat"><div class="val">38g</div><div class="lbl">Fat</div></div>
+  </div>
+  <div class="water-row">
+    <span class="water-icon">💧</span>
+    <div class="water-text"><strong>100 oz water target</strong><p>Start with 20 oz before coffee. Finish last 20 oz by 7 PM.</p></div>
+  </div>
+
+  <!-- BREAKFAST -->
+  <div class="meal-section">
+    <div class="meal-label"><span class="dot dot-shake"></span><span class="time">Breakfast · ~11 AM</span><span class="cal-badge">390 cal</span></div>
+    <div class="meal-card">
+      <div class="meal-card-header"><h3>Vitality Cereal + Protein Shake Smoothie</h3><div class="meal-desc">Pre-measured bag from Sunday prep</div></div>
+      <div class="meal-items">
+        <div class="meal-item"><span class="item-name">Vitality Cereal</span><span class="item-portion">¾ cup</span><span class="item-cal">120 cal</span></div>
+        <div class="meal-item"><span class="item-name">Unsweetened Almond Milk</span><span class="item-portion">1 cup</span><span class="item-cal">30 cal</span></div>
+        <div class="meal-item"><span class="item-name">Elevation Protein Shake</span><span class="item-portion">1 scoop</span><span class="item-cal">120 cal</span></div>
+        <div class="meal-item"><span class="item-name">Frozen Banana</span><span class="item-portion">½ medium</span><span class="item-cal">55 cal</span></div>
+        <div class="meal-item"><span class="item-name">Peanut Butter</span><span class="item-portion">1 tbsp</span><span class="item-cal">95 cal</span></div>
+      </div>
+      <div class="meal-macros">
+        <div class="macro-item"><span class="m-val m-prot">35g</span><span class="m-lbl">Protein</span></div>
+        <div class="macro-item"><span class="m-val m-carb">42g</span><span class="m-lbl">Carbs</span></div>
+        <div class="macro-item"><span class="m-val m-fat">10g</span><span class="m-lbl">Fat</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LUNCH -->
+  <div class="meal-section">
+    <div class="meal-label"><span class="dot dot-lunch"></span><span class="time">Lunch · Noon–1 PM</span><span class="cal-badge">395 cal</span></div>
+    <div class="meal-card">
+      <div class="meal-card-header"><h3>Shrimp Salad Bowl ⭐ 9.5/10</h3><div class="meal-desc">Grab your labeled Monday container from the fridge</div></div>
+      <div class="meal-items">
+        <div class="meal-item"><span class="item-name">Cooked Shrimp</span><span class="item-portion">6 oz</span><span class="item-cal">168 cal</span></div>
+        <div class="meal-item"><span class="item-name">Mixed Greens</span><span class="item-portion">4 cups</span><span class="item-cal">20 cal</span></div>
+        <div class="meal-item"><span class="item-name">Cucumber, Tomato, Red Onion</span><span class="item-portion">1 cup</span><span class="item-cal">30 cal</span></div>
+        <div class="meal-item"><span class="item-name">Feta Cheese</span><span class="item-portion">2 tbsp</span><span class="item-cal">37 cal</span></div>
+        <div class="meal-item"><span class="item-name">Light Italian Dressing</span><span class="item-portion">1.5 tbsp</span><span class="item-cal">35 cal</span></div>
+        <div class="meal-item"><span class="item-name">Elevation Protein Shake (with meal)</span><span class="item-portion">1 scoop + water</span><span class="item-cal">120 cal</span></div>
+      </div>
+      <div class="meal-macros">
+        <div class="macro-item"><span class="m-val m-prot">62g</span><span class="m-lbl">Protein</span></div>
+        <div class="macro-item"><span class="m-val m-carb">18g</span><span class="m-lbl">Carbs</span></div>
+        <div class="macro-item"><span class="m-val m-fat">10g</span><span class="m-lbl">Fat</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DINNER -->
+  <div class="meal-section">
+    <div class="meal-label"><span class="dot dot-dinner"></span><span class="time">Dinner · 7 PM (cutoff: 8 PM)</span><span class="cal-badge">705 cal</span></div>
+    <div class="meal-card">
+      <div class="meal-card-header"><h3>Ground Turkey Bowl with Brown Rice</h3><div class="meal-desc">Pre-portioned container + ⅔ cup brown rice</div></div>
+      <div class="meal-items">
+        <div class="meal-item"><span class="item-name">Ground Turkey (93% lean, seasoned)</span><span class="item-portion">5 oz</span><span class="item-cal">210 cal</span></div>
+        <div class="meal-item"><span class="item-name">Roasted Veggies (broccoli, pepper, zucchini)</span><span class="item-portion">1 cup</span><span class="item-cal">60 cal</span></div>
+        <div class="meal-item"><span class="item-name">Brown Rice</span><span class="item-portion">⅔ cup cooked</span><span class="item-cal">145 cal</span></div>
+        <div class="meal-item"><span class="item-name">Elevation Protein Shake (with meal)</span><span class="item-portion">1 scoop + water</span><span class="item-cal">120 cal</span></div>
+        <div class="meal-item"><span class="item-name">Hot sauce or salsa</span><span class="item-portion">2 tbsp</span><span class="item-cal">10 cal</span></div>
+      </div>
+      <div class="meal-macros">
+        <div class="macro-item"><span class="m-val m-prot">56g</span><span class="m-lbl">Protein</span></div>
+        <div class="macro-item"><span class="m-val m-carb">38g</span><span class="m-lbl">Carbs</span></div>
+        <div class="macro-item"><span class="m-val m-fat">18g</span><span class="m-lbl">Fat</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="notes-card"><strong>🏃 Monday Movement</strong>Walking pad 30–60 min, Zone 2 pace (2–2.5 mph incline). Do it before dinner if possible so you're not walking late.</div>
+</div>
+
+<!-- ===== TUESDAY ===== -->
+<div id="panel-tue" class="day-panel">
+  <div class="daily-summary">
+    <div class="summary-tile tile-cal"><div class="val">1,505</div><div class="lbl">Calories</div></div>
+    <div class="summary-tile tile-prot"><div class="val">158g</div><div class="lbl">Protein</div></div>
+    <div class="summary-tile tile-carb"><div class="val">85g</div><div class="lbl">Carbs</div></div>
+    <div class="summary-tile tile-fat"><div class="val">40g</div><div class="lbl">Fat</div></div>
+  </div>
+  <div class="water-row">
+    <span class="water-icon">💧</span>
+    <div class="water-text"><strong>100 oz water target</strong><p>Drink 20 oz before your morning workout circuit.</p></div>
+  </div>
+
+  <div class="meal-section">
+    <div class="meal-label"><span class="dot dot-shake"></span><span class="time">Breakfast · ~10 AM</span><span class="cal-badge">360 cal</span></div>
+    <div class="meal-card">
+      <div class="meal-card-header"><h3>4 Boiled Eggs + Protein Shake</h3><div class="meal-desc">Pre-peeled container from Sunday prep</div></div>
+      <div class="meal-items">
+        <div class="meal-item"><span class="item-name">Hard Boiled Eggs</span><span class="item-portion">4 eggs</span><span class="item-cal">280 cal</span></div>
+        <div class="meal-item"><span class="item-name">Elevation Protein Shake</span><span class="item-portion">1 scoop + water</span><span class="item-cal">120 cal</span></div>
+        <div class="meal-item"><span class="item-name">Hot Sauce (Frank's)</span><span class="item-portion">1 tbsp</span><span class="item-cal">5 cal</span></div>
+      </div>
+      <div class="meal-macros">
+        <div class="macro-item"><span class="m-val m-prot">46g</span><span class="m-lbl">Protein</span></div>
+        <div class="macro-item"><span class="m-val m-carb">6g</span><span class="m-lbl">Carbs</span></div>
+        <div class="macro-item"><span class="m-val m-fat">16g</span><span class="m-lbl">Fat</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal-section">
+    <div class="meal-label"><span class="dot dot-lunch"></span><span class="time">Lunch · Noon–1 PM</span><span class="cal-badge">395 cal</span></div>
+    <div class="meal-card">
+      <div class="meal-card-header"><h3>Shrimp Salad Bowl ⭐</h3><div class="meal-desc">Tuesday container from Sunday prep</div></div>
+      <div class="meal-items">
+        <div class="meal-item"><span class="item-name">Cooked Shrimp</span><span class="item-portion">6 oz</span><span class="item-cal">168 cal</span></div>
+        <div class="meal-item"><span class="item-name">Mixed Greens + Veggies</span><span class="item-portion">full container</span><span class="item-cal">50 cal</span></div>
+        <div class="meal-item"><span class="item-name">Feta + Italian Dressing</span><span class="item-portion">prepped</span><span class="item-cal">72 cal</span></div>
+        <div class="meal-item"><span class="item-name">Elevation Protein Shake (with meal)</span><span class="item-portion">1 scoop + water</span><span class="item-cal">120 cal</span></div>
+      </div>
+      <div class="meal-macros">
+        <div class="macro-item"><span class="m-val m-prot">62g</span><span class="m-lbl">Protein</span></div>
+        <div class="macro-item"><span class="m-val m-carb">16g</span><span class="m-lbl">Carbs</span></div>
+        <div class="macro-item"><span class="m-val m-fat">10g</span><span class="m-lbl">Fat</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal-section">
+    <div class="meal-label"><span class="dot dot-dinner"></span><span class="time">Dinner · 7 PM</span><span class="cal-badge">750 cal</span></div>
+    <div class="meal-card">
+      <div class="meal-card-header"><h3>Turkey Bowl + Protein Noodles</h3><div class="meal-desc">Swap rice for protein noodles tonight</div></div>
+      <div class="meal-items">
+        <div class="meal-item"><span class="item-name">Ground Turkey (seasoned)</span><span class="item-portion">5 oz</span><span class="item-cal">210 cal</span></div>
+        <div class="meal-item"><span class="item-name">Roasted Veggies</span><span class="item-portion">1 cup</span><span class="item-cal">60 cal</span></div>
+        <div class="meal-item"><span class="item-name">Protein Noodles (Banza or similar)</span><span class="item-portion">1 cup cooked</span><span class="item-cal">190 cal</span></div>
+        <div class="meal-item"><span class="item-name">Light marinara or salsa</span><span class="item-portion">¼ cup</span><span class="item-cal">30 cal</span></div>
+        <div class="meal-item"><span class="item-name">Elevation Protein Shake (with meal)</span><span class="item-portion">1 scoop + water</span><span class="item-cal">120 cal</span></div>
+      </div>
+      <div class="meal-macros">
+        <div class="macro-item"><span class="m-val m-prot">50g</span><span class="m-lbl">Protein</span></div>
+        <div class="macro-item"><span class="m-val m-carb">63g</span><span class="m-lbl">Carbs</span></div>
+        <div class="macro-item"><span class="m-val m-fat">14g</span><span class="m-lbl">Fat</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="notes-card"><strong>💪 Tuesday Movement</strong>25 lb dumbbell home circuit: 3×12 bicep curls, 3×10 OHP, 3×12 bent-over rows. Do before dinner.</div>
+</div>
+
+<!-- ===== WEDNESDAY ===== -->
+<div id="panel-wed" class="day-panel">
+  <div class="daily-summary">
+    <div class="summary-tile tile-cal"><div class="val">1,480</div><div class="lbl">Calories</div></div>
+    <div class="summary-tile tile-prot"><div class="val">152g</div><div class="lbl">Protein</div></div>
+    <div class="summary-tile tile-carb"><div class="val">96g</div><div class="lbl">Carbs</div></div>
+    <div class="summary-tile tile-fat"><div class="val">37g</div><div class="lbl">Fat</div></div>
+  </div>
+  <div class="water-row">
+    <span class="water-icon">💧</span>
+    <div class="water-text"><strong>100 oz water target</strong><p>Gym day — add an extra bottle during your workout.</p></div>
+  </div>
+
+  <div class="meal-section">
+    <div class="meal-label"><span class="dot dot-shake"></span><span class="time">Breakfast · ~11 AM</span><span class="cal-badge">390 cal</span></div>
+    <div class="meal-card">
+      <div class="meal-card-header"><h3>Vitality Cereal + Protein Smoothie</h3><div class="meal-desc">Pre-measured Wednesday bag</div></div>
+      <div class="meal-items">
+        <div class="meal-item"><span class="item-name">Vitality Cereal</span><span class="item-portion">¾ cup</span><span class="item-cal">120 cal</span></div>
+        <div class="meal-item"><span class="item-name">Unsweetened Almond Milk</span><span class="item-portion">1 cup</span><span class="item-cal">30 cal</span></div>
+        <div class="meal-item"><span class="item-name">Elevation Protein + Banana + PB Smoothie</span><span class="item-portion">1 scoop, ½ banana, 1 tbsp PB</span><span class="item-cal">270 cal</span></div>
+      </div>
+      <div class="meal-macros">
+        <div class="macro-item"><span class="m-val m-prot">35g</span><span class="m-lbl">Protein</span></div>
+        <div class="macro-item"><span class="m-val m-carb">42g</span><span class="m-lbl">Carbs</span></div>
+        <div class="macro-item"><span class="m-val m-fat">10g</span><span class="m-lbl">Fat</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal-section">
+    <div class="meal-label"><span class="dot dot-lunch"></span><span class="time">Lunch · Noon–1 PM</span><span class="cal-badge">395 cal</span></div>
+    <div class="meal-card">
+      <div class="meal-card-header"><h3>Shrimp Salad Bowl ⭐</h3><div class="meal-desc">Wednesday container</div></div>
+      <div class="meal-items">
+        <div class="meal-item"><span class="item-name">Cooked Shrimp</span><span class="item-portion">6 oz</span><span class="item-cal">168 cal</span></div>
+        <div class="meal-item"><span class="item-name">Mixed Greens + Veggies</span><span class="item-portion">full container</span><span class="item-cal">50 cal</span></div>
+        <div class="meal-item"><span class="item-name">Feta + Italian Dressing</span><span class="item-portion">prepped</span><span class="item-cal">72 cal</span></div>
+        <div class="meal-item"><span class="item-name">Protein Shake (with meal)</span><span class="item-portion">1 scoop + water</span><span class="item-cal">120 cal</span></div>
+      </div>
+      <div class="meal-macros">
+        <div class="macro-item"><span class="m-val m-prot">62g</span><span class="m-lbl">Protein</span></div>
+        <div class="macro-item"><span class="m-val m-carb">16g</span><span class="m-lbl">Carbs</span></div>
+        <div class="macro-item"><span class="m-val m-fat">10g</span><span class="m-lbl">Fat</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal-section">
+    <div class="meal-label"><span class="dot dot-dinner"></span><span class="time">Dinner · 7 PM</span><span class="cal-badge">695 cal</span></div>
+    <div class="meal-card">
+      <div class="meal-card-header"><h3>Turkey + Roasted Veggie Bowl</h3><div class="meal-desc">Post-gym refuel — keep it clean</div></div>
+      <div class="meal-items">
+        <div class="meal-item"><span class="item-name">Ground Turkey</span><span class="item-portion">5 oz</span><span class="item-cal">210 cal</span></div>
+        <div class="meal-item"><span class="item-name">Roasted Veggies</span><span class="item-portion">1.5 cups</span><span class="item-cal">70 cal</span></div>
+        <div class="meal-item"><span class="item-name">Brown Rice</span><span class="item-portion">⅔ cup cooked</span><span class="item-cal">145 cal</span></div>
+        <div class="meal-item"><span class="item-name">Greek Yogurt (plain, protein bonus)</span><span class="item-portion">½ cup</span><span class="item-cal">60 cal</span></div>
+        <div class="meal-item"><span class="item-name">Protein Shake (with meal)</span><span class="item-portion">1 scoop</span><span class="item-cal">120 cal</span></div>
+      </div>
+      <div class="meal-macros">
+        <div class="macro-item"><span class="m-val m-prot">55g</span><span class="m-lbl">Protein</span></div>
+        <div class="macro-item"><span class="m-val m-carb">38g</span><span class="m-lbl">Carbs</span></div>
+        <div class="macro-item"><span class="m-val m-fat">17g</span><span class="m-lbl">Fat</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="notes-card"><strong>🏋️ Wednesday = Gym Day</strong>Walking pad 30–60 min + gym session. This is your biggest workout day — fuel it right.</div>
+</div>
+
+<!-- ===== THURSDAY ===== -->
+<div id="panel-thu" class="day-panel">
+  <div class="daily-summary">
+    <div class="summary-tile tile-cal"><div class="val">1,495</div><div class="lbl">Calories</div></div>
+    <div class="summary-tile tile-prot"><div class="val">155g</div><div class="lbl">Protein</div></div>
+    <div class="summary-tile tile-carb"><div class="val">88g</div><div class="lbl">Carbs</div></div>
+    <div class="summary-tile tile-fat"><div class="val">39g</div><div class="lbl">Fat</div></div>
+  </div>
+  <div class="water-row">
+    <span class="water-icon">💧</span>
+    <div class="water-text"><strong>100 oz water target</strong><p>Dumbbell circuit day — sip water through your sets.</p></div>
+  </div>
+
+  <div class="meal-section">
+    <div class="meal-label"><span class="dot dot-shake"></span><span class="time">Breakfast · ~10 AM</span><span class="cal-badge">360 cal</span></div>
+    <div class="meal-card">
+      <div class="meal-card-header"><h3>4 Boiled Eggs + Protein Shake</h3><div class="meal-desc">Thursday eggs container from Sunday prep</div></div>
+      <div class="meal-items">
+        <div class="meal-item"><span class="item-name">Hard Boiled Eggs</span><span class="item-portion">4 eggs</span><span class="item-cal">280 cal</span></div>
+        <div class="meal-item"><span class="item-name">Elevation Protein Shake</span><span class="item-portion">1 scoop + water</span><span class="item-cal">120 cal</span></div>
+      </div>
+      <div class="meal-macros">
+        <div class="macro-item"><span class="m-val m-prot">46g</span><span class="m-lbl">Protein</span></div>
+        <div class="macro-item"><span class="m-val m-carb">4g</span><span class="m-lbl">Carbs</span></div>
+        <div class="macro-item"><span class="m-val m-fat">16g</span><span class="m-lbl">Fat</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal-section">
+    <div class="meal-label"><span class="dot dot-lunch"></span><span class="time">Lunch · Noon–1 PM</span><span class="cal-badge">395 cal</span></div>
+    <div class="meal-card">
+      <div class="meal-card-header"><h3>Shrimp Salad Bowl ⭐</h3><div class="meal-desc">Thursday container</div></div>
+      <div class="meal-items">
+        <div class="meal-item"><span class="item-name">Cooked Shrimp</span><span class="item-portion">6 oz</span><span class="item-cal">168 cal</span></div>
+        <div class="meal-item"><span class="item-name">Mixed Greens + Veggies</span><span class="item-portion">full container</span><span class="item-cal">50 cal</span></div>
+        <div class="meal-item"><span class="item-name">Feta + Italian Dressing</span><span class="item-portion">prepped</span><span class="item-cal">72 cal</span></div>
+        <div class="meal-item"><span class="item-name">Protein Shake (with meal)</span><span class="item-portion">1 scoop + water</span><span class="item-cal">120 cal</span></div>
+      </div>
+      <div class="meal-macros">
+        <div class="macro-item"><span class="m-val m-prot">62g</span><span class="m-lbl">Protein</span></div>
+        <div class="macro-item"><span class="m-val m-carb">16g</span><span class="m-lbl">Carbs</span></div>
+        <div class="macro-item"><span class="m-val m-fat">10g</span><span class="m-lbl">Fat</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal-section">
+    <div class="meal-label"><span class="dot dot-dinner"></span><span class="time">Dinner · 7 PM</span><span class="cal-badge">740 cal</span></div>
+    <div class="meal-card">
+      <div class="meal-card-header"><h3>Turkey + Greek Yogurt "Cream" Bowl</h3><div class="meal-desc">The cream-sauce fix — healthy version</div></div>
+      <div class="meal-items">
+        <div class="meal-item"><span class="item-name">Ground Turkey</span><span class="item-portion">5 oz</span><span class="item-cal">210 cal</span></div>
+        <div class="meal-item"><span class="item-name">Protein Noodles</span><span class="item-portion">1 cup cooked</span><span class="item-cal">190 cal</span></div>
+        <div class="meal-item"><span class="item-name">Plain Greek Yogurt (cream sauce swap)</span><span class="item-portion">½ cup</span><span class="item-cal">65 cal</span></div>
+        <div class="meal-item"><span class="item-name">Roasted Tomatoes + Garlic</span><span class="item-portion">¼ cup</span><span class="item-cal">25 cal</span></div>
+        <div class="meal-item"><span class="item-name">Protein Shake (with meal)</span><span class="item-portion">1 scoop</span><span class="item-cal">120 cal</span></div>
+      </div>
+      <div class="meal-macros">
+        <div class="macro-item"><span class="m-val m-prot">47g</span><span class="m-lbl">Protein</span></div>
+        <div class="macro-item"><span class="m-val m-carb">68g</span><span class="m-lbl">Carbs</span></div>
+        <div class="macro-item"><span class="m-val m-fat">13g</span><span class="m-lbl">Fat</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="notes-card"><strong>💪 Thursday = Dumbbell Circuit</strong>25 lb home circuit + 5 min incline walk warm-up. Same as your protocol. Feel the difference this food is making.</div>
+</div>
+
+<!-- ===== FRIDAY ===== -->
+<div id="panel-fri" class="day-panel">
+  <div class="daily-summary">
+    <div class="summary-tile tile-cal"><div class="val">1,485</div><div class="lbl">Calories</div></div>
+    <div class="summary-tile tile-prot"><div class="val">150g</div><div class="lbl">Protein</div></div>
+    <div class="summary-tile tile-carb"><div class="val">100g</div><div class="lbl">Carbs</div></div>
+    <div class="summary-tile tile-fat"><div class="val">38g</div><div class="lbl">Fat</div></div>
+  </div>
+  <div class="water-row">
+    <span class="water-icon">💧</span>
+    <div class="water-text"><strong>100 oz water target</strong><p>End of work week — push your water if it's been light.</p></div>
+  </div>
+
+  <div class="meal-section">
+    <div class="meal-label"><span class="dot dot-shake"></span><span class="time">Breakfast · ~11 AM</span><span class="cal-badge">390 cal</span></div>
+    <div class="meal-card">
+      <div class="meal-card-header"><h3>Vitality Cereal + Protein Smoothie</h3><div class="meal-desc">Last pre-measured bag from Sunday</div></div>
+      <div class="meal-items">
+        <div class="meal-item"><span class="item-name">Vitality Cereal</span><span class="item-portion">¾ cup</span><span class="item-cal">120 cal</span></div>
+        <div class="meal-item"><span class="item-name">Unsweetened Almond Milk</span><span class="item-portion">1 cup</span><span class="item-cal">30 cal</span></div>
+        <div class="meal-item"><span class="item-name">Protein Smoothie (shake + banana + PB)</span><span class="item-portion">1 scoop, ½ banana, 1 tbsp</span><span class="item-cal">270 cal</span></div>
+      </div>
+      <div class="meal-macros">
+        <div class="macro-item"><span class="m-val m-prot">35g</span><span class="m-lbl">Protein</span></div>
+        <div class="macro-item"><span class="m-val m-carb">42g</span><span class="m-lbl">Carbs</span></div>
+        <div class="macro-item"><span class="m-val m-fat">10g</span><span class="m-lbl">Fat</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal-section">
+    <div class="meal-label"><span class="dot dot-lunch"></span><span class="time">Lunch · Noon–1 PM</span><span class="cal-badge">395 cal</span></div>
+    <div class="meal-card">
+      <div class="meal-card-header"><h3>Shrimp Salad Bowl ⭐ — Last One!</h3><div class="meal-desc">Friday container — fresh all week</div></div>
+      <div class="meal-items">
+        <div class="meal-item"><span class="item-name">Cooked Shrimp</span><span class="item-portion">6 oz</span><span class="item-cal">168 cal</span></div>
+        <div class="meal-item"><span class="item-name">Mixed Greens + Veggies</span><span class="item-portion">full container</span><span class="item-cal">50 cal</span></div>
+        <div class="meal-item"><span class="item-name">Feta + Italian Dressing</span><span class="item-portion">prepped</span><span class="item-cal">72 cal</span></div>
+        <div class="meal-item"><span class="item-name">Protein Shake (with meal)</span><span class="item-portion">1 scoop + water</span><span class="item-cal">120 cal</span></div>
+      </div>
+      <div class="meal-macros">
+        <div class="macro-item"><span class="m-val m-prot">62g</span><span class="m-lbl">Protein</span></div>
+        <div class="macro-item"><span class="m-val m-carb">16g</span><span class="m-lbl">Carbs</span></div>
+        <div class="macro-item"><span class="m-val m-fat">10g</span><span class="m-lbl">Fat</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal-section">
+    <div class="meal-label"><span class="dot dot-dinner"></span><span class="time">Dinner · 7 PM</span><span class="cal-badge">700 cal</span></div>
+    <div class="meal-card">
+      <div class="meal-card-header"><h3>Turkey Bowl + Brown Rice (Flex Night)</h3><div class="meal-desc">If going out — stick to protein + no fried foods</div></div>
+      <div class="meal-items">
+        <div class="meal-item"><span class="item-name">Ground Turkey</span><span class="item-portion">5 oz</span><span class="item-cal">210 cal</span></div>
+        <div class="meal-item"><span class="item-name">Roasted Veggies</span><span class="item-portion">1 cup</span><span class="item-cal">60 cal</span></div>
+        <div class="meal-item"><span class="item-name">Brown Rice</span><span class="item-portion">⅔ cup cooked</span><span class="item-cal">145 cal</span></div>
+        <div class="meal-item"><span class="item-name">Protein Shake</span><span class="item-portion">1 scoop</span><span class="item-cal">120 cal</span></div>
+        <div class="meal-item"><span class="item-name">Hot sauce or salsa</span><span class="item-portion">2 tbsp</span><span class="item-cal">10 cal</span></div>
+      </div>
+      <div class="meal-macros">
+        <div class="macro-item"><span class="m-val m-prot">53g</span><span class="m-lbl">Protein</span></div>
+        <div class="macro-item"><span class="m-val m-carb">42g</span><span class="m-lbl">Carbs</span></div>
+        <div class="macro-item"><span class="m-val m-fat">18g</span><span class="m-lbl">Fat</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="notes-card"><strong>🏃 Friday = Walking Pad + Gym if possible</strong>30–60 min Zone 2 cardio. Friday is NOT an excuse to blow the diet. If you go out, choose grilled protein, skip the wings and beer.</div>
+  <div class="alert-card"><strong>⚠️ Friday Night Watch</strong>No cornbread, no Popeyes, no mac and cheese. You've been locked in all week. Don't let Friday undo Monday–Thursday. 8 PM kitchen cutoff stays.</div>
+</div>
+
+<!-- ===== SATURDAY ===== -->
+<div id="panel-sat" class="day-panel">
+  <div class="daily-summary">
+    <div class="summary-tile tile-cal"><div class="val">1,510</div><div class="lbl">Calories</div></div>
+    <div class="summary-tile tile-prot"><div class="val">152g</div><div class="lbl">Protein</div></div>
+    <div class="summary-tile tile-carb"><div class="val">105g</div><div class="lbl">Carbs</div></div>
+    <div class="summary-tile tile-fat"><div class="val">41g</div><div class="lbl">Fat</div></div>
+  </div>
+  <div class="water-row">
+    <span class="water-icon">💧</span>
+    <div class="water-text"><strong>100 oz water target</strong><p>Biggest workout day — hydrate before, during, after.</p></div>
+  </div>
+
+  <div class="meal-section">
+    <div class="meal-label"><span class="dot dot-shake"></span><span class="time">Breakfast · ~10 AM</span><span class="cal-badge">365 cal</span></div>
+    <div class="meal-card">
+      <div class="meal-card-header"><h3>4 Boiled Eggs + Protein Smoothie</h3><div class="meal-desc">Saturday eggs container + banana-PB shake</div></div>
+      <div class="meal-items">
+        <div class="meal-item"><span class="item-name">Hard Boiled Eggs</span><span class="item-portion">4 eggs</span><span class="item-cal">280 cal</span></div>
+        <div class="meal-item"><span class="item-name">Protein Smoothie (shake + ½ banana + PB)</span><span class="item-portion">1 scoop blend</span><span class="item-cal">245 cal</span></div>
+      </div>
+      <div class="meal-macros">
+        <div class="macro-item"><span class="m-val m-prot">46g</span><span class="m-lbl">Protein</span></div>
+        <div class="macro-item"><span class="m-val m-carb">22g</span><span class="m-lbl">Carbs</span></div>
+        <div class="macro-item"><span class="m-val m-fat">19g</span><span class="m-lbl">Fat</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal-section">
+    <div class="meal-label"><span class="dot dot-lunch"></span><span class="time">Lunch · 1 PM (post-workout)</span><span class="cal-badge">410 cal</span></div>
+    <div class="meal-card">
+      <div class="meal-card-header"><h3>Shrimp Salad + Extra Protein</h3><div class="meal-desc">Post-workout refuel — biggest protein meal of week</div></div>
+      <div class="meal-items">
+        <div class="meal-item"><span class="item-name">Cooked Shrimp</span><span class="item-portion">7 oz (extra today)</span><span class="item-cal">196 cal</span></div>
+        <div class="meal-item"><span class="item-name">Mixed Greens + Veggies</span><span class="item-portion">full container</span><span class="item-cal">50 cal</span></div>
+        <div class="meal-item"><span class="item-name">Feta + Italian Dressing</span><span class="item-portion">prepped</span><span class="item-cal">72 cal</span></div>
+        <div class="meal-item"><span class="item-name">Greek Yogurt (bonus protein)</span><span class="item-portion">½ cup</span><span class="item-cal">65 cal</span></div>
+      </div>
+      <div class="meal-macros">
+        <div class="macro-item"><span class="m-val m-prot">55g</span><span class="m-lbl">Protein</span></div>
+        <div class="macro-item"><span class="m-val m-carb">20g</span><span class="m-lbl">Carbs</span></div>
+        <div class="macro-item"><span class="m-val m-fat">12g</span><span class="m-lbl">Fat</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal-section">
+    <div class="meal-label"><span class="dot dot-dinner"></span><span class="time">Dinner · 7 PM</span><span class="cal-badge">735 cal</span></div>
+    <div class="meal-card">
+      <div class="meal-card-header"><h3>Turkey Chili (Portioned — 1.5 cups MAX)</h3><div class="meal-desc">The batch from Sunday. ONE individual container. Protein shake alongside.</div></div>
+      <div class="meal-items">
+        <div class="meal-item"><span class="item-name">Turkey Chili</span><span class="item-portion">1.5 cups only (use the scale)</span><span class="item-cal">340 cal</span></div>
+        <div class="meal-item"><span class="item-name">Plain Greek Yogurt (instead of sour cream)</span><span class="item-portion">2 tbsp</span><span class="item-cal">15 cal</span></div>
+        <div class="meal-item"><span class="item-name">Hot sauce</span><span class="item-portion">1 tbsp</span><span class="item-cal">5 cal</span></div>
+        <div class="meal-item"><span class="item-name">Protein Shake (with meal)</span><span class="item-portion">1 scoop</span><span class="item-cal">120 cal</span></div>
+        <div class="meal-item"><span class="item-name">Cornbread — 1 piece max (or skip it)</span><span class="item-portion">1 piece only</span><span class="item-cal">150 cal</span></div>
+      </div>
+      <div class="meal-macros">
+        <div class="macro-item"><span class="m-val m-prot">51g</span><span class="m-lbl">Protein</span></div>
+        <div class="macro-item"><span class="m-val m-carb">63g</span><span class="m-lbl">Carbs</span></div>
+        <div class="macro-item"><span class="m-val m-fat">10g</span><span class="m-lbl">Fat</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="notes-card"><strong>🏋️ Saturday = Biggest Day</strong>Walking pad + Full dumbbell circuit. You've been hitting PRs on bench — carry that energy through Saturday's session.</div>
+  <div class="alert-card"><strong>⚠️ Chili Night Rule</strong>Use the food scale. Measure the 1.5 cups before you sit down. Close the pot. Walk away. The batch will still be there — it doesn't have to be eaten tonight.</div>
+</div>
+
+<!-- ===== GEAR ===== -->
+<div id="panel-gear" class="day-panel">
+  <div class="prep-section">
+    <h2>🔬 Digital Food Scale</h2>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="prod-name">Etekcity Food Kitchen Scale</div>
+        <div class="prod-rating"><span class="prod-stars">★★★★★</span><span class="prod-score">4.7/5 · 50,000+ reviews</span></div>
+        <div class="prod-why">The #1 best-selling food scale on Amazon for years running. Reads in grams, oz, ml, and lbs. Tare function so you can zero out your glass container and weigh just the food. LCD display easy to read in any light. Weighs up to 11 lbs with 0.1g precision — accurate enough to weigh individual portions of chili, shrimp, and turkey to the gram. Slim profile fits in a drawer.</div>
+        <div class="prod-specs">
+          <div class="prod-spec"><span class="spec-check">✓</span> Tare/zero function for containers</div>
+          <div class="prod-spec"><span class="spec-check">✓</span> 0.1g precision (1g for over 3 lbs)</div>
+          <div class="prod-spec"><span class="spec-check">✓</span> g / oz / ml / lb modes</div>
+          <div class="prod-spec"><span class="spec-check">✓</span> 11 lb / 5kg max capacity</div>
+          <div class="prod-spec"><span class="spec-check">✓</span> 2 AAA batteries included</div>
+          <div class="prod-spec"><span class="spec-check">✓</span> Slim, easy to store</div>
+        </div>
+        <div class="prod-price">~$12–15</div>
+        <a href="https://www.amazon.com/s?k=Etekcity+food+kitchen+scale" target="_blank" class="prod-link">Search on Amazon</a>
+      </div>
+
+      <div class="product-card">
+        <div class="prod-name">OXO Good Grips 11 lb Food Scale</div>
+        <div class="prod-rating"><span class="prod-stars">★★★★★</span><span class="prod-score">4.6/5 · 25,000+ reviews</span></div>
+        <div class="prod-why">The premium pick. Pull-out display so you can read the weight even with a large bowl blocking the screen — a huge deal when weighing turkey in a big container. Soft-grip platform, easy-wipe surface. OXO is known for durability; this one lasts years. Slightly larger than the Etekcity but worth it if you want the best experience week after week.</div>
+        <div class="prod-specs">
+          <div class="prod-spec"><span class="spec-check">✓</span> Pull-out display — read under big containers</div>
+          <div class="prod-spec"><span class="spec-check">✓</span> Tare function</div>
+          <div class="prod-spec"><span class="spec-check">✓</span> g / oz / lb / kg modes</div>
+          <div class="prod-spec"><span class="spec-check">✓</span> 11 lb capacity</div>
+          <div class="prod-spec"><span class="spec-check">✓</span> Easy-clean platform</div>
+          <div class="prod-spec"><span class="spec-check">✓</span> Battery life indicator</div>
+        </div>
+        <div class="prod-price">~$55</div>
+        <a href="https://www.amazon.com/s?k=OXO+Good+Grips+11+lb+food+scale" target="_blank" class="prod-link">Search on Amazon</a>
+      </div>
+    </div>
+    <div class="notes-card" style="margin-top: 14px;"><strong>💡 Recommendation</strong>Get the Etekcity first. It does everything you need for $13. If you find yourself loving the scale (and you will), upgrade to the OXO later. The habit matters more than the equipment right now.</div>
+  </div>
+
+  <div class="section-sep"></div>
+
+  <div class="prep-section">
+    <h2>🥗 Glass Food Containers</h2>
+    <div class="product-grid">
+
+      <div class="product-card">
+        <div class="prod-name">Prep Naturals Glass Containers (10-Pack)</div>
+        <div class="prod-rating"><span class="prod-stars">★★★★★</span><span class="prod-score">4.6/5 · 30,000+ reviews</span></div>
+        <div class="prod-why">Top-rated specifically for meal prep. 2-cup size is exactly right for one portioned meal — shrimp salad, turkey chili, turkey + veggies. Lids lock with 4-side clips, airtight seal, no leaking in your work bag. Borosilicate glass is BPA-free, oven-safe to 450°F, and dishwasher safe top rack. Stacks neatly in the fridge. The 10-pack gives you 5 lunch containers + 5 dinner containers for the whole week.</div>
+        <div class="prod-specs">
+          <div class="prod-spec"><span class="spec-check">✓</span> 100% BPA-free borosilicate glass</div>
+          <div class="prod-spec"><span class="spec-check">✓</span> Dishwasher safe (top rack)</div>
+          <div class="prod-spec"><span class="spec-check">✓</span> Oven safe to 450°F</div>
+          <div class="prod-spec"><span class="spec-check">✓</span> Airtight 4-lock lid</div>
+          <div class="prod-spec"><span class="spec-check">✓</span> Microwave safe (lid off)</div>
+          <div class="prod-spec"><span class="spec-check">✓</span> Stackable, fridge-friendly</div>
+        </div>
+        <div class="prod-price">~$35–40 (10-pack)</div>
+        <a href="https://www.amazon.com/s?k=Prep+Naturals+glass+meal+prep+containers" target="_blank" class="prod-link">Search on Amazon</a>
+      </div>
+
+      <div class="product-card">
+        <div class="prod-name">Bayco Glass Meal Prep Containers (10-Pack)</div>
+        <div class="prod-rating"><span class="prod-stars">★★★★☆</span><span class="prod-score">4.5/5 · 15,000+ reviews</span></div>
+        <div class="prod-why">Strong alternative to Prep Naturals with a slightly larger 2.3-cup capacity — good if you want a little extra room for bigger salads. Same borosilicate glass construction, BPA-free lids, dishwasher safe. Lids are single-snap which some people prefer for speed. Great reviews for durability and leak resistance. Worth considering if Prep Naturals is out of stock.</div>
+        <div class="prod-specs">
+          <div class="prod-spec"><span class="spec-check">✓</span> BPA-free borosilicate glass</div>
+          <div class="prod-spec"><span class="spec-check">✓</span> Dishwasher safe</div>
+          <div class="prod-spec"><span class="spec-check">✓</span> 2.3 cup capacity (slightly larger)</div>
+          <div class="prod-spec"><span class="spec-check">✓</span> Snap-lock lid</div>
+          <div class="prod-spec"><span class="spec-check">✓</span> Oven and microwave safe</div>
+          <div class="prod-spec"><span class="spec-check">✓</span> Clear glass — see your meals</div>
+        </div>
+        <div class="prod-price">~$32–38 (10-pack)</div>
+        <a href="https://www.amazon.com/s?k=Bayco+glass+meal+prep+containers" target="_blank" class="prod-link">Search on Amazon</a>
+      </div>
+
+    </div>
+    <div class="notes-card" style="margin-top: 14px;"><strong>💡 Why Glass Over Plastic</strong>Glass doesn't stain from your chili or turkey sauce. No weird smells after a week. You can reheat directly in the container (lid off). Heavier = feels more "real" = you're more likely to actually use and label them. The investment pays off in one week of not overeating a batch cook.</div>
+
+    <div class="prep-tips" style="margin-top: 16px;">
+      <h3>🗂️ The Labeling System</h3>
+      <div class="tip-item"><span class="tip-num">1</span>Get a pack of masking tape and a Sharpie. Label every container before it goes in the fridge Sunday night.</div>
+      <div class="tip-item"><span class="tip-num">2</span>Label format: Day + Meal. Example: "MON LUNCH" or "WED DINNER"</div>
+      <div class="tip-item"><span class="tip-num">3</span>Stack lunch containers together, dinner containers together. See your whole week at a glance.</div>
+      <div class="tip-item"><span class="tip-num">4</span>When you open the fridge, the right container is already waiting. No decisions. No temptation to grab extra.</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+function showDay(day) {
+  document.querySelectorAll('.day-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + day).classList.add('active');
+  document.querySelectorAll('.day-tab').forEach(t => {
+    if (t.getAttribute('onclick') === "showDay('" + day + "')") {
+      t.classList.add('active');
+    }
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
