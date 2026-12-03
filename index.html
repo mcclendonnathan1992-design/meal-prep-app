@@ -450,8 +450,7 @@ body::before{
 // ===================== CONFIG =====================
 const CONFIG = {
   USDA_KEY: 'q7TgNbtgNN6gLz7B8H9zCtjzTknnKfzCJHHCdBkD',
-  CLAUDE_KEY: '', // Key lives in Cloudflare Worker secret — not needed here
-  CLAUDE_MODEL: 'claude-opus-4-5',
+  GPT_MODEL: 'gpt-4o',
   PROXY_URL: 'https://meal-ai-proxy.mcclendonnathan1992.workers.dev',
 };
 
@@ -1006,20 +1005,22 @@ Give practical, specific, cardiac-safe meal advice. Keep responses concise and a
 
   try {
     // Calls go through a Cloudflare Worker proxy (CORS-safe)
-    // Update PROXY_URL in CONFIG after deploying your worker
     // Worker proxy handles auth server-side — only send Content-Type
+    const messages = [
+      { role: 'system', content: systemPrompt },
+      ...aiHistory,
+    ];
     const resp = await fetch(CONFIG.PROXY_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: CONFIG.CLAUDE_MODEL,
+        model: CONFIG.GPT_MODEL,
         max_tokens: 600,
-        system: systemPrompt,
-        messages: aiHistory,
+        messages,
       }),
     });
     const data = await resp.json();
-    const reply = data.content?.[0]?.text || (data.error ? `Error: ${data.error.message || data.error}` : 'Sorry, I had trouble responding. Try again.');
+    const reply = data.choices?.[0]?.message?.content || (data.error ? `Error: ${data.error.message || data.error}` : 'Sorry, I had trouble responding. Try again.');
     thinking.textContent = reply;
     thinking.classList.remove('msg-thinking');
     aiHistory.push({role:'assistant', content: reply});
@@ -1140,26 +1141,23 @@ async function analyzePhoto() {
   const btn = document.getElementById('analyzeBtn');
   btn.disabled = true;
   btn.textContent = '🔍 Analyzing photo...';
-  document.getElementById('photoStatus').innerHTML = '<div class="photo-status">🤖 Claude is identifying the food in your photo...</div>';
+  document.getElementById('photoStatus').innerHTML = '<div class="photo-status">🤖 ChatGPT is identifying the food in your photo...</div>';
   document.getElementById('photoResults').style.display = 'none';
 
   try {
-    // Step 1: Claude Vision identifies foods
-    const base64 = photoDataUrl.split(',')[1];
-    const mimeType = photoDataUrl.split(';')[0].split(':')[1];
-
+    // Step 1: GPT-4o Vision identifies foods
     const visionResp = await fetch(CONFIG.PROXY_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: CONFIG.CLAUDE_MODEL,
+        model: CONFIG.GPT_MODEL,
         max_tokens: 500,
         messages: [{
           role: 'user',
           content: [
             {
-              type: 'image',
-              source: { type: 'base64', media_type: mimeType, data: base64 }
+              type: 'image_url',
+              image_url: { url: photoDataUrl, detail: 'high' }
             },
             {
               type: 'text',
@@ -1190,7 +1188,7 @@ Be conservative with portions for cardiac health. Use the serving size shown on 
     });
 
     const visionData = await visionResp.json();
-    const rawText = visionData.content?.[0]?.text || '';
+    const rawText = visionData.choices?.[0]?.message?.content || '';
 
     // Parse JSON from Claude's response
     const jsonMatch = rawText.match(/\[[\s\S]*\]/);

@@ -7,7 +7,7 @@ export default {
         headers: {
           "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
           "Access-Control-Allow-Methods": "POST, OPTIONS",
-          "Access-Control-Allow-Headers": "Content-Type, Authorization",
+          "Access-Control-Allow-Headers": "Content-Type",
           "Access-Control-Max-Age": "86400",
         },
       });
@@ -16,25 +16,24 @@ export default {
       return new Response("Method not allowed", { status: 405 });
     }
     try {
-      if (!env.CLAUDE_KEY) {
-        return new Response(JSON.stringify({ error: { message: "CLAUDE_KEY secret not set in Cloudflare Worker" } }), {
+      if (!env.OPENAI_KEY) {
+        return new Response(JSON.stringify({ error: { message: "OPENAI_KEY secret not set in Cloudflare Worker" } }), {
           status: 500,
           headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": ALLOWED_ORIGIN },
         });
       }
       const body = await request.json();
-      const anthropicResp = await fetch("https://api.anthropic.com/v1/messages", {
+      const openaiResp = await fetch("https://api.openai.com/v1/chat/completions", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "x-api-key": env.CLAUDE_KEY,
-          "anthropic-version": "2023-06-01",
+          "Authorization": `Bearer ${env.OPENAI_KEY}`,
         },
         body: JSON.stringify(body),
       });
-      const data = await anthropicResp.json();
+      const data = await openaiResp.json();
       return new Response(JSON.stringify(data), {
-        status: anthropicResp.status,
+        status: openaiResp.status,
         headers: {
           "Content-Type": "application/json",
           "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
