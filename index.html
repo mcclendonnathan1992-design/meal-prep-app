@@ -946,14 +946,10 @@ Give practical, specific, cardiac-safe meal advice. Keep responses concise and a
   try {
     // Calls go through a Cloudflare Worker proxy (CORS-safe)
     // Update PROXY_URL in CONFIG after deploying your worker
-    const proxyUrl = CONFIG.PROXY_URL || 'https://api.anthropic.com/v1/messages';
-    const headers = CONFIG.PROXY_URL
-      ? { 'Content-Type': 'application/json', 'Authorization': `Bearer ${CONFIG.CLAUDE_KEY}` }
-      : { 'Content-Type': 'application/json', 'x-api-key': CONFIG.CLAUDE_KEY, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-allow-browser-sidecall': 'true' };
-
-    const resp = await fetch(proxyUrl, {
+    // Worker proxy handles auth server-side — only send Content-Type
+    const resp = await fetch(CONFIG.PROXY_URL, {
       method: 'POST',
-      headers,
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         model: CONFIG.CLAUDE_MODEL,
         max_tokens: 600,
@@ -962,7 +958,7 @@ Give practical, specific, cardiac-safe meal advice. Keep responses concise and a
       }),
     });
     const data = await resp.json();
-    const reply = data.content?.[0]?.text || 'Sorry, I had trouble responding. Try again.';
+    const reply = data.content?.[0]?.text || (data.error ? `Error: ${data.error.message || data.error}` : 'Sorry, I had trouble responding. Try again.');
     thinking.textContent = reply;
     thinking.classList.remove('msg-thinking');
     aiHistory.push({role:'assistant', content: reply});

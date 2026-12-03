@@ -16,6 +16,12 @@ export default {
       return new Response("Method not allowed", { status: 405 });
     }
     try {
+      if (!env.CLAUDE_KEY) {
+        return new Response(JSON.stringify({ error: { message: "CLAUDE_KEY secret not set in Cloudflare Worker" } }), {
+          status: 500,
+          headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": ALLOWED_ORIGIN },
+        });
+      }
       const body = await request.json();
       const anthropicResp = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST",
