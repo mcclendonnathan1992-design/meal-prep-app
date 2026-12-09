@@ -540,7 +540,7 @@ const DEFAULT_PLAN = {
       { id: 'dinner', title: 'Dinner', time: '7 PM', dot: 'dot-dinner', items: [
       ]},
     ],
-    note: {type:'green', title:'🏋️ Wednesday Workout (Done AM)', text:'Home circuit with 25 lb dumbbells: 30 hammer curls, 30 bent rows, 30 RDLs. Completed this morning.'},
+    note: {type:'green', title:'🏋️ Wednesday Movement', text:'AM home circuit with 25 lb dumbbells: 30 hammer curls, 30 bent rows, 30 RDLs. Plus a 15-min walk around the campus.'},
   },
   thu: {
     label: 'Thu', isPrep: false,
@@ -638,7 +638,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261209-1';
+const PLAN_VERSION = '20261209-2';
 
 // Load from localStorage
 function loadState() {
