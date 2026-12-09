@@ -533,7 +533,9 @@ const DEFAULT_PLAN = {
   wed: {
     label: 'Wed', isPrep: false,
     meals: [
-      { id: 'break', title: 'Breakfast', time: '~11 AM', dot: 'dot-break', items: [
+      { id: 'break', title: 'Breakfast', time: '~10 AM', dot: 'dot-break', items: [
+        {name:'Wegmans Greek Yogurt, Black Cherry',portion:'1 cup (est.)',cal:140,prot:12,carb:20,fat:2},
+        {name:'Uncrustables Strawberry Sandwich',portion:'1 sandwich',cal:210,prot:6,carb:30,fat:8},
       ]},
       { id: 'lunch', title: 'Lunch', time: 'Noon–1 PM', dot: 'dot-lunch', items: [
       ]},
@@ -638,7 +640,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261209-2';
+const PLAN_VERSION = '20261209-3';
 
 // Load from localStorage
 function loadState() {
