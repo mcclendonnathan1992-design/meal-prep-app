@@ -635,18 +635,23 @@ let recognition = null;
 let isListening = false;
 let aiHistory = [];
 
+// Bump PLAN_VERSION whenever the built-in plan data is updated in code.
+// A browser-saved copy is only used if it was saved against the same version,
+// so new logged meals always show up instead of an old saved copy.
+const PLAN_VERSION = '20261209-1';
+
 // Load from localStorage
 function loadState() {
   try {
-    const saved = localStorage.getItem('mealPrepPlan_v2');
-    if (saved) plan = JSON.parse(saved);
+    const saved = JSON.parse(localStorage.getItem('mealPrepPlan_v3') || 'null');
+    if (saved && saved.v === PLAN_VERSION && saved.plan) plan = saved.plan;
     else plan = JSON.parse(JSON.stringify(DEFAULT_PLAN));
   } catch(e) { plan = JSON.parse(JSON.stringify(DEFAULT_PLAN)); }
 }
 
 function saveToStorage() {
   try {
-    localStorage.setItem('mealPrepPlan_v2', JSON.stringify(plan));
+    localStorage.setItem('mealPrepPlan_v3', JSON.stringify({ v: PLAN_VERSION, plan }));
     showToast('💾 Saved!');
   } catch(e) { showToast('Save failed'); }
 }
