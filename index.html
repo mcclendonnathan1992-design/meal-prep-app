@@ -539,7 +539,10 @@ const DEFAULT_PLAN = {
       ]},
       { id: 'lunch', title: 'Lunch', time: 'Noon–1 PM', dot: 'dot-lunch', items: [
       ]},
-      { id: 'dinner', title: 'Dinner', time: '7 PM', dot: 'dot-dinner', items: [
+      { id: 'dinner', title: 'Dinner', time: '~5 PM', dot: 'dot-dinner', items: [
+        {name:'Bourbon Chicken',portion:'10 oz (284g)',cal:463,prot:70,carb:15,fat:10},
+        {name:'Jasmine Rice',portion:'8 oz (227g)',cal:293,prot:6,carb:64,fat:0},
+        {name:'Broccoli',portion:'4 oz (113g)',cal:35,prot:3,carb:7,fat:0},
       ]},
     ],
     note: {type:'green', title:'🏋️ Wednesday Movement', text:'AM home circuit with 25 lb dumbbells: 30 hammer curls, 30 bent rows, 30 RDLs. Plus a 15-min walk around the campus.'},
@@ -640,7 +643,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261209-3';
+const PLAN_VERSION = '20261209-4';
 
 // Load from localStorage
 function loadState() {
