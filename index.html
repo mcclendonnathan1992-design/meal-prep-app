@@ -573,7 +573,7 @@ const DEFAULT_PLAN = {
         {name:'  — Bourbon Chicken',portion:'4.5 oz (128g)',cal:208,prot:32,carb:7,fat:4},
         {name:'  — Quinoa & Brown Rice (Simply Nature)',portion:'3.5 oz (99g)',cal:177,prot:4,carb:33,fat:3},
         {name:'  — Aldi Asian Medley Veggies',portion:'2.5 oz (71g)',cal:36,prot:2,carb:6,fat:0},
-        {name:'Wegmans Blueberry Greek Yogurt',portion:'2 cups (120 cal each)',cal:240,prot:22,carb:36,fat:4},
+        {name:'Wegmans Blueberry Greek Yogurt',portion:'2 cups (150g, per label)',cal:240,prot:26,carb:32,fat:0},
         {name:'Water',portion:'2 bottles',cal:0,prot:0,carb:0,fat:0},
       ]},
       { id: 'dinner', title: 'Dinner', time: '7 PM', dot: 'dot-dinner', items: [
@@ -654,7 +654,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261210-4';
+const PLAN_VERSION = '20261210-5';
 
 // Load from localStorage
 function loadState() {
