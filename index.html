@@ -549,6 +549,9 @@ const DEFAULT_PLAN = {
         {name:'Jasmine Rice',portion:'8 oz (227g)',cal:293,prot:6,carb:64,fat:0},
         {name:'Broccoli',portion:'4 oz (113g)',cal:35,prot:3,carb:7,fat:0},
       ]},
+      { id: 'snack', title: 'Bedtime', time: '~7:30 PM', dot: 'dot-snack', items: [
+        {name:'Starbucks Medicine Ball Tea (Honey Citrus Mint)',portion:'grande (est.)',cal:130,prot:0,carb:32,fat:0},
+      ]},
     ],
     note: {type:'green', title:'🏋️ Wednesday Movement', text:'AM home circuit with 25 lb dumbbells: 30 hammer curls, 30 bent rows, 30 RDLs. Plus a 15-min walk around the campus.'},
   },
@@ -648,7 +651,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261209-5';
+const PLAN_VERSION = '20261209-6';
 
 // Load from localStorage
 function loadState() {
