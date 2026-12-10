@@ -558,9 +558,15 @@ const DEFAULT_PLAN = {
   thu: {
     label: 'Thu', isPrep: false,
     meals: [
-      { id: 'break', title: 'Breakfast', time: '~10 AM', dot: 'dot-break', items: [
-        {name:'Hard Boiled Eggs',portion:'4 eggs',cal:280,prot:24,carb:2,fat:20},
-        {name:'Elevation Protein Shake',portion:'1 scoop + water',cal:120,prot:25,carb:4,fat:2},
+      { id: 'break', title: 'Breakfast', time: '~6:30 AM', dot: 'dot-break', items: [
+        {name:'Berry Spinach Smoothie',portion:'full blender',cal:0,prot:0,carb:0,fat:0},
+        {name:'  — Spinach',portion:'1 cup (est.)',cal:7,prot:1,carb:1,fat:0},
+        {name:'  — Wegmans Frozen Mixed Berries',portion:'1 cup (est.)',cal:70,prot:1,carb:17,fat:0},
+        {name:'  — Peanut Butter',portion:'1 tbsp',cal:95,prot:4,carb:3,fat:8},
+        {name:'  — Plain Greek Yogurt',portion:'2 tbsp',cal:20,prot:3,carb:1,fat:0},
+        {name:'  — Chia Seeds',portion:'2 tsp (est.)',cal:40,prot:1,carb:3,fat:3},
+        {name:'  — Unsweetened Almond Milk',portion:'1 cup',cal:30,prot:1,carb:1,fat:3},
+        {name:'  — Local Honey (drizzle)',portion:'~1 tsp (est.)',cal:21,prot:0,carb:6,fat:0},
       ]},
       { id: 'lunch', title: 'Lunch', time: 'Noon–1 PM', dot: 'dot-lunch', items: [
         {name:'Hard Boiled Egg',portion:'1 egg',cal:70,prot:6,carb:1,fat:5},
@@ -651,7 +657,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261209-7';
+const PLAN_VERSION = '20261210-1';
 
 // Load from localStorage
 function loadState() {
