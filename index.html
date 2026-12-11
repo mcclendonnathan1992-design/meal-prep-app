@@ -589,30 +589,13 @@ const DEFAULT_PLAN = {
     label: 'Fri', isPrep: false,
     meals: [
       { id: 'break', title: 'Breakfast', time: '~11 AM', dot: 'dot-break', items: [
-        {name:'Vitality Cereal',portion:'¾ cup',cal:120,prot:3,carb:28,fat:1},
-        {name:'Unsweetened Almond Milk',portion:'1 cup',cal:30,prot:1,carb:1,fat:2},
-        {name:'Protein Smoothie (shake+banana+PB)',portion:'1 scoop blend',cal:270,prot:29,carb:21,fat:10},
       ]},
       { id: 'lunch', title: 'Lunch', time: 'Noon–1 PM', dot: 'dot-lunch', items: [
-        {name:'White Rice',portion:'~1 cup cooked',cal:205,prot:4,carb:45,fat:0},
-        {name:'Mixed Greens',portion:'1 cup',cal:10,prot:1,carb:2,fat:0},
-        {name:'Falafel',portion:'4 pieces',cal:280,prot:10,carb:28,fat:14},
-        {name:'Pickled Red Onions',portion:'2 tbsp',cal:10,prot:0,carb:2,fat:0},
-        {name:'Tzatziki',portion:'3 tbsp',cal:45,prot:2,carb:2,fat:3},
-        {name:'Harissa',portion:'1 tbsp',cal:20,prot:0,carb:3,fat:1},
-        {name:'Olives',portion:'~8 olives',cal:40,prot:0,carb:1,fat:4},
-        {name:'Spicy Broccoli',portion:'½ cup',cal:30,prot:2,carb:5,fat:1},
-        {name:'Cucumber Salad',portion:'½ cup',cal:15,prot:1,carb:3,fat:0},
-        {name:'Tomato Salad',portion:'½ cup',cal:20,prot:1,carb:4,fat:0},
       ]},
       { id: 'dinner', title: 'Dinner', time: '7 PM', dot: 'dot-dinner', items: [
-        {name:'Ground Turkey',portion:'5 oz',cal:210,prot:30,carb:0,fat:9},
-        {name:'Roasted Veggies',portion:'1 cup',cal:60,prot:3,carb:12,fat:1},
-        {name:'Brown Rice',portion:'⅔ cup cooked',cal:145,prot:3,carb:30,fat:1},
-        {name:'Protein Shake (with meal)',portion:'1 scoop',cal:120,prot:25,carb:4,fat:2},
       ]},
     ],
-    note: {type:'green', title:'💪 Friday Morning ✅ — RDL / Hammer Curl / Bent Row', text:'3 sets × 12 reps all exercises — done before 7 AM. Keep the 8 PM kitchen cutoff tonight.'},
+    note: {type:'green', title:'💪 Friday Morning Circuit', text:'4 circuits of bicep curls, RDLs and bent rows — 10 reps per set (40 reps each, 120 total), 30-sec breaks between sets.'},
   },
   sat: {
     label: 'Sat', isPrep: false,
@@ -658,7 +641,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261210-6';
+const PLAN_VERSION = '20261211-1';
 
 // Load from localStorage
 function loadState() {
