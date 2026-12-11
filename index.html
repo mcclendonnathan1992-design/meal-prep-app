@@ -576,10 +576,14 @@ const DEFAULT_PLAN = {
         {name:'Wegmans Blueberry Greek Yogurt',portion:'2 cups (150g, per label)',cal:240,prot:26,carb:32,fat:0},
         {name:'Water',portion:'2 bottles',cal:0,prot:0,carb:0,fat:0},
       ]},
-      { id: 'dinner', title: 'Dinner', time: '7 PM', dot: 'dot-dinner', items: [
+      { id: 'dinner', title: 'Dinner + Dessert', time: '~8 PM', dot: 'dot-dinner', items: [
+        {name:'Hot Teriyaki Wings (est.)',portion:'10 wings',cal:850,prot:55,carb:25,fat:55},
+        {name:'French Fries (est.)',portion:'14 fries',cal:110,prot:2,carb:14,fat:6},
+        {name:'Brownie, Room for Dessert by Wonder (est.)',portion:'1 brownie',cal:400,prot:5,carb:50,fat:22},
+        {name:'Banana Pudding Wafer Cookie Bits tub (est.)',portion:'~1/3 tub',cal:380,prot:4,carb:45,fat:20},
       ]},
     ],
-    note: {type:'green', title:'💪 Thursday Movement', text:'AM dumbbell circuit: 33 hammer curls, 33 RDLs, 33 bent rows. Done as 3 sets of 11 each with 15-sec breaks between sets. Plus a 15-min walk around the work campus.'},
+    note: {type:'green', title:'💪 Thursday Movement', text:'AM dumbbell circuit: 33 hammer curls, 33 RDLs, 33 bent rows. Done as 3 sets of 11 each with 15-sec breaks between sets. Plus a 15-min walk around the work campus. Evening: 9 min incline walking pad at 1.9 mph.'},
   },
   fri: {
     label: 'Fri', isPrep: false,
@@ -654,7 +658,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261210-5';
+const PLAN_VERSION = '20261210-6';
 
 // Load from localStorage
 function loadState() {
