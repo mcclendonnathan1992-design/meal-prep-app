@@ -466,15 +466,11 @@ const DEFAULT_PLAN = {
         {name:'Wegmans Pecan Maple Crunch Cereal',portion:'1 bowl (~1 cup)',cal:220,prot:3,carb:38,fat:6},
       ]},
       { id: 'lunch', title: 'Lunch', time: '1 PM', dot: 'dot-lunch', items: [
-        {name:'Shrimp Salad Bowl',portion:'6 oz shrimp + greens',cal:290,prot:40,carb:12,fat:9},
-        {name:'Feta + Italian Dressing',portion:'2 tbsp + 1.5 tbsp',cal:72,prot:2,carb:2,fat:6},
-        {name:'Protein Shake (with meal)',portion:'1 scoop + water',cal:120,prot:25,carb:4,fat:2},
       ]},
-      { id: 'dinner', title: 'Dinner', time: '7 PM', dot: 'dot-dinner', items: [
-        {name:'Ground Turkey',portion:'5 oz, 93% lean',cal:210,prot:30,carb:0,fat:9},
-        {name:'Roasted Veggies',portion:'1 cup',cal:60,prot:3,carb:12,fat:1},
-        {name:'Brown Rice',portion:'⅔ cup cooked',cal:145,prot:3,carb:30,fat:1},
-        {name:'Protein Shake (with meal)',portion:'1 scoop + water',cal:120,prot:25,carb:4,fat:2},
+      { id: 'dinner', title: 'Dinner', time: '~7 PM', dot: 'dot-dinner', items: [
+        {name:'Chicken Wings, American Deli (est.)',portion:'10 wings',cal:900,prot:60,carb:5,fat:65},
+        {name:'French Fries, American Deli (est.)',portion:'1 order',cal:400,prot:5,carb:50,fat:20},
+        {name:'Vitality Cereal',portion:'1 bowl (~1.5 cups, est.)',cal:240,prot:6,carb:56,fat:2},
       ]},
     ],
     note: {type:'green', title:'🗓️ Sunday Prep Day', text:'Today is batch cook day. Make all 5 shrimp salad containers, ground turkey + veggie bowls, boil 12 eggs, portion shake bags. Label every container before it goes in the fridge.'},
@@ -657,7 +653,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261211-6';
+const PLAN_VERSION = '20261212-1';
 
 // Load from localStorage
 function loadState() {
