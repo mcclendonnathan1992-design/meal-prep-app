@@ -599,7 +599,10 @@ const DEFAULT_PLAN = {
         {name:'Italian Dressing',portion:'2 tbsp (est.)',cal:80,prot:0,carb:3,fat:8},
       ]},
       { id: 'dinner', title: 'Dinner', time: '~6 PM', dot: 'dot-dinner', items: [
-        {name:'Taco Bell Chicken Chalupa Supreme (Luxe meal)',portion:'1 chalupa',cal:330,prot:16,carb:30,fat:16},
+        {name:'Taco Bell Discovery Luxe Box (food only, est.)',portion:'1 box, water instead of soda',cal:950,prot:34,carb:105,fat:47},
+        {name:'  — Chicken Chalupa Supreme',portion:'1 chalupa',cal:330,prot:16,carb:30,fat:16},
+        {name:'  — Chips + Nacho Cheese Sauce',portion:'1 order (est.)',cal:220,prot:4,carb:28,fat:13},
+        {name:'  — Burrito (type unknown, est.)',portion:'1 burrito + sauce',cal:400,prot:14,carb:47,fat:18},
         {name:'Bottled Water',portion:'1 bottle',cal:0,prot:0,carb:0,fat:0},
       ]},
       { id: 'snack', title: 'Evening Snacks', time: '~8 PM', dot: 'dot-snack', items: [
@@ -654,7 +657,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261211-3';
+const PLAN_VERSION = '20261211-4';
 
 // Load from localStorage
 function loadState() {
