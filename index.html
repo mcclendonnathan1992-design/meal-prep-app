@@ -488,7 +488,7 @@ const DEFAULT_PLAN = {
         {name:'Aldi Frost (flavored water)',portion:'2 bottles',cal:10,prot:0,carb:2,fat:0},
       ]},
       { id: 'lunch', title: 'Lunch', time: 'Midday', dot: 'dot-lunch', items: [
-        {name:'Meal Prep Bowl (Bourbon Chicken)',portion:'1 container',cal:540,prot:35,carb:47,fat:8},
+        {name:'Meal Prep Bowl (Bourbon Chicken)',portion:'1 container',cal:0,prot:0,carb:0,fat:0},
         {name:'  — Bourbon Chicken cubes',portion:'125g',cal:230,prot:35,carb:8,fat:5},
         {name:'  — Quinoa & Brown Rice (Simply Nature)',portion:'100g',cal:179,prot:4,carb:33,fat:3},
         {name:'  — Aldi Asian Medley Veggies',portion:'68g',cal:35,prot:2,carb:6,fat:0},
@@ -497,7 +497,7 @@ const DEFAULT_PLAN = {
         {name:'Aldi Granola Crunch Bar',portion:'1 bar',cal:190,prot:4,carb:27,fat:8},
       ]},
       { id: 'dinner', title: 'Dinner', time: '~7:45 PM', dot: 'dot-dinner', items: [
-        {name:'Meal Prep Bowl (Bourbon Chicken)',portion:'1 container',cal:540,prot:35,carb:47,fat:8},
+        {name:'Meal Prep Bowl (Bourbon Chicken)',portion:'1 container',cal:0,prot:0,carb:0,fat:0},
         {name:'  — Bourbon Chicken cubes',portion:'125g',cal:230,prot:35,carb:8,fat:5},
         {name:'  — Quinoa & Brown Rice (Simply Nature)',portion:'100g',cal:179,prot:4,carb:33,fat:3},
         {name:'  — Aldi Asian Medley Veggies',portion:'68g',cal:35,prot:2,carb:6,fat:0},
@@ -514,7 +514,7 @@ const DEFAULT_PLAN = {
         {name:'Spring Water (Aldi)',portion:'1 bottle',cal:0,prot:0,carb:0,fat:0},
       ]},
       { id: 'lunch', title: 'Lunch', time: 'Noon–1 PM', dot: 'dot-lunch', items: [
-        {name:'Meal Prep Bowl (Bourbon Chicken)',portion:'1 container',cal:540,prot:35,carb:47,fat:8},
+        {name:'Meal Prep Bowl (Bourbon Chicken)',portion:'1 container',cal:0,prot:0,carb:0,fat:0},
         {name:'  — Bourbon Chicken cubes',portion:'125g',cal:230,prot:35,carb:8,fat:5},
         {name:'  — Quinoa & Brown Rice (Simply Nature)',portion:'100g',cal:179,prot:4,carb:33,fat:3},
         {name:'  — Aldi Asian Medley Veggies',portion:'68g',cal:35,prot:2,carb:6,fat:0},
@@ -538,7 +538,7 @@ const DEFAULT_PLAN = {
         {name:'Uncrustables Strawberry Sandwich',portion:'1 sandwich',cal:210,prot:6,carb:30,fat:8},
       ]},
       { id: 'lunch', title: 'Lunch', time: 'Noon–1 PM', dot: 'dot-lunch', items: [
-        {name:'Meal Prep Bowl (Bourbon Chicken)',portion:'1 container',cal:540,prot:35,carb:47,fat:8},
+        {name:'Meal Prep Bowl (Bourbon Chicken)',portion:'1 container',cal:0,prot:0,carb:0,fat:0},
         {name:'  — Bourbon Chicken cubes',portion:'125g',cal:230,prot:35,carb:8,fat:5},
         {name:'  — Quinoa & Brown Rice (Simply Nature)',portion:'100g',cal:179,prot:4,carb:33,fat:3},
         {name:'  — Aldi Asian Medley Veggies',portion:'68g',cal:35,prot:2,carb:6,fat:0},
@@ -569,7 +569,7 @@ const DEFAULT_PLAN = {
         {name:'  — Local Honey (drizzle)',portion:'~1 tsp (est.)',cal:21,prot:0,carb:6,fat:0},
       ]},
       { id: 'lunch', title: 'Lunch', time: 'Noon', dot: 'dot-lunch', items: [
-        {name:'Meal Prep Bowl (Bourbon Chicken)',portion:'1 container',cal:421,prot:38,carb:46,fat:7},
+        {name:'Meal Prep Bowl (Bourbon Chicken)',portion:'1 container',cal:0,prot:0,carb:0,fat:0},
         {name:'  — Bourbon Chicken',portion:'4.5 oz (128g)',cal:208,prot:32,carb:7,fat:4},
         {name:'  — Quinoa & Brown Rice (Simply Nature)',portion:'3.5 oz (99g)',cal:177,prot:4,carb:33,fat:3},
         {name:'  — Aldi Asian Medley Veggies',portion:'2.5 oz (71g)',cal:36,prot:2,carb:6,fat:0},
@@ -599,7 +599,7 @@ const DEFAULT_PLAN = {
         {name:'Italian Dressing',portion:'2 tbsp (est.)',cal:80,prot:0,carb:3,fat:8},
       ]},
       { id: 'dinner', title: 'Dinner', time: '~6 PM', dot: 'dot-dinner', items: [
-        {name:'Taco Bell Discovery Luxe Box (food only, est.)',portion:'1 box, water instead of soda',cal:950,prot:34,carb:105,fat:47},
+        {name:'Taco Bell Discovery Luxe Box (food only, est.)',portion:'1 box, water instead of soda',cal:0,prot:0,carb:0,fat:0},
         {name:'  — Chicken Chalupa Supreme',portion:'1 chalupa',cal:330,prot:16,carb:30,fat:16},
         {name:'  — Chips + Nacho Cheese Sauce',portion:'1 order (est.)',cal:220,prot:4,carb:28,fat:13},
         {name:'  — Burrito (type unknown, est.)',portion:'1 burrito + sauce',cal:400,prot:14,carb:47,fat:18},
@@ -657,7 +657,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261211-4';
+const PLAN_VERSION = '20261211-5';
 
 // Load from localStorage
 function loadState() {
