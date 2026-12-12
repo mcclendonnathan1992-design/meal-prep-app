@@ -598,7 +598,14 @@ const DEFAULT_PLAN = {
         {name:'Cucumber, Red Onion + Tomato Salad',portion:'~1 cup (est.)',cal:40,prot:1,carb:8,fat:0},
         {name:'Italian Dressing',portion:'2 tbsp (est.)',cal:80,prot:0,carb:3,fat:8},
       ]},
-      { id: 'dinner', title: 'Dinner', time: '7 PM', dot: 'dot-dinner', items: [
+      { id: 'dinner', title: 'Dinner', time: '~6 PM', dot: 'dot-dinner', items: [
+        {name:'Taco Bell Chicken Chalupa Supreme (Luxe meal)',portion:'1 chalupa',cal:330,prot:16,carb:30,fat:16},
+        {name:'Bottled Water',portion:'1 bottle',cal:0,prot:0,carb:0,fat:0},
+      ]},
+      { id: 'snack', title: 'Evening Snacks', time: '~8 PM', dot: 'dot-snack', items: [
+        {name:'Honey Bunches of Oats',portion:'1 bowl (~1.5 cups, est.)',cal:240,prot:4,carb:50,fat:3},
+        {name:'Unsweetened Almond Milk',portion:'1 cup (est.)',cal:30,prot:1,carb:1,fat:3},
+        {name:'Quaker Caramel Rice Crisps',portion:'5 servings (16 pieces each)',cal:550,prot:5,carb:125,fat:5},
       ]},
     ],
     note: {type:'green', title:'💪 Friday Morning Circuit', text:'4 circuits of bicep curls, RDLs and bent rows — 10 reps per set (40 reps each, 120 total), 30-sec breaks between sets.'},
@@ -647,7 +654,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261211-2';
+const PLAN_VERSION = '20261211-3';
 
 // Load from localStorage
 function loadState() {
