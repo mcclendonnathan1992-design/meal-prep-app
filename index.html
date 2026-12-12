@@ -613,29 +613,13 @@ const DEFAULT_PLAN = {
     label: 'Sat', isPrep: false,
     meals: [
       { id: 'break', title: 'Breakfast', time: '~10 AM', dot: 'dot-break', items: [
-        {name:'Spinach + Mixed Berry Smoothie',portion:'full blender',cal:0,prot:0,carb:0,fat:0},
-        {name:'  — Frozen Spinach + Mixed Berries (Wegmans)',portion:'1 cup each',cal:95,prot:3,carb:21,fat:1},
-        {name:'  — Frozen Banana',portion:'¾ banana',cal:80,prot:1,carb:21,fat:0},
-        {name:'  — Plain Greek Yogurt',portion:'¾ cup',cal:100,prot:17,carb:6,fat:0},
-        {name:'  — Unsweetened Almond Milk',portion:'½ cup',cal:15,prot:1,carb:1,fat:1},
-        {name:'  — Peanut Butter',portion:'1 tbsp',cal:95,prot:4,carb:3,fat:8},
-        {name:'  — Honey (drizzle)',portion:'1 tsp',cal:21,prot:0,carb:6,fat:0},
       ]},
       { id: 'lunch', title: 'Lunch (Post-Workout)', time: '1 PM', dot: 'dot-lunch', items: [
-        {name:'Cooked Shrimp',portion:'7 oz (extra today)',cal:196,prot:37,carb:0,fat:3},
-        {name:'Mixed Greens + Veggies',portion:'full container',cal:50,prot:3,carb:8,fat:0},
-        {name:'Feta + Italian Dressing',portion:'prepped',cal:72,prot:2,carb:2,fat:6},
-        {name:'Greek Yogurt (bonus protein)',portion:'½ cup',cal:65,prot:11,carb:5,fat:0},
       ]},
       { id: 'dinner', title: 'Dinner', time: '7 PM', dot: 'dot-dinner', items: [
-        {name:'Turkey Chili (portioned)',portion:'1.5 cups — use the scale',cal:340,prot:30,carb:30,fat:8},
-        {name:'Greek Yogurt (not sour cream)',portion:'2 tbsp',cal:15,prot:2,carb:1,fat:0},
-        {name:'Hot Sauce',portion:'1 tbsp',cal:5,prot:0,carb:1,fat:0},
-        {name:'Protein Shake (with meal)',portion:'1 scoop',cal:120,prot:25,carb:4,fat:2},
-        {name:'Cornbread — 1 piece MAX or skip',portion:'1 piece',cal:150,prot:3,carb:24,fat:5},
       ]},
     ],
-    note: {type:'red', title:'⚠️ Chili Night Rule', text:'Use the food scale. Measure 1.5 cups before you sit down. Close the pot. Walk away. Biggest workout day — walking pad + full dumbbell circuit.'},
+    note: {type:'green', title:'🚶 Saturday Movement', text:'15-min flat walk on walking pad: ~13 min easy pace, last 2 min at 3.2 mph.'},
   },
 };
 
@@ -653,7 +637,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261212-1';
+const PLAN_VERSION = '20261212-2';
 
 // Load from localStorage
 function loadState() {
