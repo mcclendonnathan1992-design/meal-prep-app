@@ -619,7 +619,7 @@ const DEFAULT_PLAN = {
       { id: 'dinner', title: 'Dinner', time: '7 PM', dot: 'dot-dinner', items: [
       ]},
     ],
-    note: {type:'green', title:'🚶 Saturday Movement', text:'15-min flat walk on walking pad: ~13 min easy pace, last 2 min at 3.2 mph.'},
+    note: {type:'green', title:'🚶 Saturday Movement', text:'15-min flat walk on walking pad: 13 min at 2.5 mph, last 2 min at 3.2 mph.'},
   },
 };
 
@@ -637,7 +637,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261212-2';
+const PLAN_VERSION = '20261212-3';
 
 // Load from localStorage
 function loadState() {
