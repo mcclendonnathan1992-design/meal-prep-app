@@ -613,10 +613,18 @@ const DEFAULT_PLAN = {
     label: 'Sat', isPrep: false,
     meals: [
       { id: 'break', title: 'Breakfast', time: '~10 AM', dot: 'dot-break', items: [
+        {name:'Homemade Cheese Grits',portion:'10 oz',cal:320,prot:12,carb:30,fat:16},
+        {name:'Shrimp',portion:'8 oz',cal:224,prot:42,carb:0,fat:3},
       ]},
       { id: 'lunch', title: 'Lunch (Post-Workout)', time: '1 PM', dot: 'dot-lunch', items: [
+        {name:'Taco Bell Chicken Chalupa',portion:'1',cal:330,prot:14,carb:29,fat:18},
+        {name:'Taco Bell Birria Chicken Burrito',portion:'½ burrito (est.)',cal:260,prot:11,carb:28,fat:11},
       ]},
       { id: 'dinner', title: 'Dinner', time: '7 PM', dot: 'dot-dinner', items: [
+      ]},
+      { id: 'snack', title: 'Sweet Treats', time: 'Afternoon', dot: 'dot-snack', items: [
+        {name:'Wegmans Apple Fritter',portion:'1 (est.)',cal:420,prot:5,carb:55,fat:20},
+        {name:'Wegmans Glazed Cinnamon Roll',portion:'1 (est.)',cal:380,prot:5,carb:55,fat:16},
       ]},
     ],
     note: {type:'green', title:'🚶 Saturday Movement', text:'15-min flat walk on walking pad: 13 min at 2.5 mph, last 2 min at 3.2 mph.'},
@@ -637,7 +645,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261212-3';
+const PLAN_VERSION = '20261212-4';
 
 // Load from localStorage
 function loadState() {
