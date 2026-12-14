@@ -493,6 +493,7 @@ const DEFAULT_PLAN = {
         {name:'Chicken & Protein Pasta Pot — 9 oz bowl',portion:'9 oz of ~79 oz pot (est.)',cal:247,prot:22,carb:27,fat:8},
       ]},
       { id: 'dinner', title: 'Dinner', time: '7 PM', dot: 'dot-dinner', items: [
+        {name:'Chicken & Protein Pasta Pot — 8 oz bowl',portion:'8 oz of ~80 oz pot (est.)',cal:218,prot:19,carb:24,fat:7},
       ]},
     ],
     note: {type:'green', title:'🍽️ Monday', text:'Breakfast and lunch logged. Movement: 11-min flat walk at 2.5 mph. Lunch is a 9 oz bowl from one pot.'},
@@ -648,7 +649,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261214-3';
+const PLAN_VERSION = '20261214-4';
 
 // Load from localStorage
 function loadState() {
