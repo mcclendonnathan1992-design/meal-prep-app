@@ -490,16 +490,12 @@ const DEFAULT_PLAN = {
         {name:'Protein Shake',portion:'1 scoop',cal:120,prot:25,carb:4,fat:2},
       ]},
       { id: 'lunch', title: 'Lunch', time: '12 PM', dot: 'dot-lunch', items: [
-        {name:'Protein Pasta',portion:'9 oz (est.)',cal:360,prot:40,carb:36,fat:6},
-        {name:'Grilled Chicken Breast',portion:'4 oz cooked (est.)',cal:185,prot:35,carb:0,fat:4},
-        {name:'Roasted Pepper Pasta Sauce (w/ pasta water)',portion:'1 batch portion (est.)',cal:120,prot:4,carb:18,fat:3},
-        {name:'Plain Greek Yogurt (stirred in)',portion:'5 heaping tbsp',cal:75,prot:10,carb:5,fat:0},
-        {name:'Cream Cheese',portion:'2 oz',cal:200,prot:4,carb:2,fat:20},
+        {name:'Chicken & Protein Pasta Pot — 9 oz bowl',portion:'9 oz of ~79 oz pot (est.)',cal:247,prot:22,carb:27,fat:8},
       ]},
       { id: 'dinner', title: 'Dinner', time: '7 PM', dot: 'dot-dinner', items: [
       ]},
     ],
-    note: {type:'green', title:'🍽️ Monday', text:'Breakfast and lunch logged. Movement: 11-min flat walk at 2.5 mph.'},
+    note: {type:'green', title:'🍽️ Monday', text:'Breakfast and lunch logged. Movement: 11-min flat walk at 2.5 mph. Lunch is a 9 oz bowl from one pot.'},
   },
   tue: {
     label: 'Tue', isPrep: false,
@@ -652,7 +648,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261214-2';
+const PLAN_VERSION = '20261214-3';
 
 // Load from localStorage
 function loadState() {
