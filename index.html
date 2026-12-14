@@ -484,28 +484,22 @@ const DEFAULT_PLAN = {
   mon: {
     label: 'Mon', isPrep: false,
     meals: [
-      { id: 'break', title: 'Breakfast', time: 'Morning', dot: 'dot-break', items: [
-        {name:'Egg McMuffin (McDonald\'s)',portion:'1 sandwich',cal:310,prot:17,carb:30,fat:13},
-        {name:'Aldi Spring Water',portion:'2 bottles',cal:0,prot:0,carb:0,fat:0},
-        {name:'Aldi Frost (flavored water)',portion:'2 bottles',cal:10,prot:0,carb:2,fat:0},
+      { id: 'break', title: 'Breakfast', time: '~8 AM', dot: 'dot-break', items: [
+        {name:'Boiled Eggs',portion:'2 eggs',cal:140,prot:12,carb:1,fat:10},
+        {name:'Reduced Sugar Greek Yogurt',portion:'1 container',cal:100,prot:15,carb:10,fat:0},
+        {name:'Protein Shake',portion:'1 scoop',cal:120,prot:25,carb:4,fat:2},
       ]},
-      { id: 'lunch', title: 'Lunch', time: 'Midday', dot: 'dot-lunch', items: [
-        {name:'Meal Prep Bowl (Bourbon Chicken)',portion:'1 container',cal:0,prot:0,carb:0,fat:0},
-        {name:'  — Bourbon Chicken cubes',portion:'125g',cal:230,prot:35,carb:8,fat:5},
-        {name:'  — Quinoa & Brown Rice (Simply Nature)',portion:'100g',cal:179,prot:4,carb:33,fat:3},
-        {name:'  — Aldi Asian Medley Veggies',portion:'68g',cal:35,prot:2,carb:6,fat:0},
+      { id: 'lunch', title: 'Lunch', time: '12 PM', dot: 'dot-lunch', items: [
+        {name:'Protein Pasta',portion:'9 oz (est.)',cal:360,prot:40,carb:36,fat:6},
+        {name:'Grilled Chicken Breast',portion:'4 oz cooked (est.)',cal:185,prot:35,carb:0,fat:4},
+        {name:'Roasted Pepper Pasta Sauce (w/ pasta water)',portion:'1 batch portion (est.)',cal:120,prot:4,carb:18,fat:3},
+        {name:'Plain Greek Yogurt (stirred in)',portion:'5 heaping tbsp',cal:75,prot:10,carb:5,fat:0},
+        {name:'Cream Cheese',portion:'2 oz',cal:200,prot:4,carb:2,fat:20},
       ]},
-      { id: 'snack', title: 'Snack', time: 'Afternoon', dot: 'dot-snack', items: [
-        {name:'Aldi Granola Crunch Bar',portion:'1 bar',cal:190,prot:4,carb:27,fat:8},
-      ]},
-      { id: 'dinner', title: 'Dinner', time: '~7:45 PM', dot: 'dot-dinner', items: [
-        {name:'Meal Prep Bowl (Bourbon Chicken)',portion:'1 container',cal:0,prot:0,carb:0,fat:0},
-        {name:'  — Bourbon Chicken cubes',portion:'125g',cal:230,prot:35,carb:8,fat:5},
-        {name:'  — Quinoa & Brown Rice (Simply Nature)',portion:'100g',cal:179,prot:4,carb:33,fat:3},
-        {name:'  — Aldi Asian Medley Veggies',portion:'68g',cal:35,prot:2,carb:6,fat:0},
+      { id: 'dinner', title: 'Dinner', time: '7 PM', dot: 'dot-dinner', items: [
       ]},
     ],
-    note: {type:'green', title:'💪 Monday Movement', text:'Walk: 6 min flat 2.0 mph + 7 min incline 2.0 mph. Home: 20 push-ups + 30 floor dumbbell press. Consistency is the whole game.'},
+    note: {type:'green', title:'🍽️ Monday', text:'Breakfast and lunch logged. Movement not logged yet.'},
   },
   tue: {
     label: 'Tue', isPrep: false,
@@ -658,7 +652,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261213-1';
+const PLAN_VERSION = '20261214-1';
 
 // Load from localStorage
 function loadState() {
