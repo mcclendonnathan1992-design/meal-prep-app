@@ -459,21 +459,27 @@ const CONFIG = {
 // Each item: { name, portion, cal, prot, carb, fat }
 const DEFAULT_PLAN = {
   sun: {
-    label: '☀️ Sun', isPrep: false,
+    label: 'Sun', isPrep: false,
     meals: [
-      { id: 'break', title: 'Breakfast', time: '10 AM', dot: 'dot-break', items: [
-        {name:'Berry Spinach Smoothie (leftover)',portion:'full serving',cal:406,prot:26,carb:58,fat:10},
-        {name:'Wegmans Pecan Maple Crunch Cereal',portion:'1 bowl (~1 cup)',cal:220,prot:3,carb:38,fat:6},
+      { id: 'break', title: 'Breakfast', time: '~10 AM', dot: 'dot-break', items: [
+        {name:'Homemade Shrimp & Cheese Grits',portion:'6 oz grits + 2 oz shrimp',cal:0,prot:0,carb:0,fat:0},
+        {name:'  — Cheese Grits',portion:'6 oz',cal:192,prot:7,carb:18,fat:10},
+        {name:'  — Shrimp',portion:'2 oz',cal:56,prot:11,carb:0,fat:1},
       ]},
-      { id: 'lunch', title: 'Lunch', time: '1 PM', dot: 'dot-lunch', items: [
+      { id: 'lunch', title: 'Lunch (Taste of Asia, Fairfax)', time: '1 PM', dot: 'dot-lunch', items: [
+        {name:'Shrimp Fried Rice',portion:'8 oz (est.)',cal:450,prot:25,carb:55,fat:14},
+        {name:'Orange Chicken',portion:'8 oz (est.)',cal:480,prot:30,carb:45,fat:20},
+        {name:'Broccoli',portion:'3 pieces (est.)',cal:50,prot:3,carb:8,fat:1},
+        {name:'Pork Bao Bun',portion:'1',cal:180,prot:8,carb:25,fat:6},
       ]},
-      { id: 'dinner', title: 'Dinner', time: '~7 PM', dot: 'dot-dinner', items: [
-        {name:'Chicken Wings, American Deli (est.)',portion:'10 wings',cal:900,prot:60,carb:5,fat:65},
-        {name:'French Fries, American Deli (est.)',portion:'1 order',cal:400,prot:5,carb:50,fat:20},
-        {name:'Vitality Cereal',portion:'1 bowl (~1.5 cups, est.)',cal:240,prot:6,carb:56,fat:2},
+      { id: 'snack', title: 'Snacks', time: 'Afternoon', dot: 'dot-snack', items: [
+        {name:'Reduced Sugar Greek Yogurt',portion:'2 containers',cal:200,prot:30,carb:20,fat:0},
+        {name:'Drizzilicious Snacks',portion:'2 servings (est.)',cal:240,prot:3,carb:36,fat:10},
+      ]},
+      { id: 'dinner', title: 'Dinner', time: '7 PM', dot: 'dot-dinner', items: [
       ]},
     ],
-    note: {type:'green', title:'🗓️ Sunday Prep Day', text:'Today is batch cook day. Make all 5 shrimp salad containers, ground turkey + veggie bowls, boil 12 eggs, portion shake bags. Label every container before it goes in the fridge.'},
+    note: {type:'green', title:'🏋️ Sunday Movement', text:'On-floor dumbbell press 3x10, close-grip press 3x10, overhead swing 3x10, 11 min incline walk at 2 mph, floor leg ups 3x10.'},
   },
   mon: {
     label: 'Mon', isPrep: false,
@@ -652,7 +658,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261212-8';
+const PLAN_VERSION = '20261213-1';
 
 // Load from localStorage
 function loadState() {
