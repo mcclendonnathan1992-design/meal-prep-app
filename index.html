@@ -523,7 +523,7 @@ const DEFAULT_PLAN = {
         {name:'Coricidin HBP (cold medicine)',portion:'1 dose (sugar-free)',cal:5,prot:0,carb:0,fat:0},
       ]},
     ],
-    note: {type:'green', title:'🍽️ Tuesday', text:'Breakfast, lunch, dinner and evening tea and medicine logged. No movement logged yet.'},
+    note: {type:'green', title:'🍽️ Tuesday', text:'Breakfast, lunch, dinner and evening tea and medicine logged. Movement: 3x10 bicep curls, 2x10 overhead press.'},
   },
   wed: {
     label: 'Wed', isPrep: false,
@@ -651,7 +651,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261215-1';
+const PLAN_VERSION = '20261215-2';
 
 // Load from localStorage
 function loadState() {
