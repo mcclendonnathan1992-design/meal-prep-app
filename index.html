@@ -505,27 +505,25 @@ const DEFAULT_PLAN = {
   tue: {
     label: 'Tue', isPrep: false,
     meals: [
-      { id: 'break', title: 'Breakfast', time: '~8 AM', dot: 'dot-break', items: [
-        {name:'Hard Boiled Eggs (Aldi)',portion:'3 eggs',cal:210,prot:18,carb:2,fat:15},
-        {name:'Banana (Aldi)',portion:'1 medium',cal:105,prot:1,carb:27,fat:0},
-        {name:'Spring Water (Aldi)',portion:'1 bottle',cal:0,prot:0,carb:0,fat:0},
+      { id: 'break', title: 'Breakfast (All Star)', time: '~8 AM', dot: 'dot-break', items: [
+        {name:'Eggs',portion:'2 eggs (est.)',cal:140,prot:12,carb:1,fat:10},
+        {name:'Chicken Sausage',portion:'2 links (est.)',cal:200,prot:14,carb:2,fat:14},
+        {name:'Hash Browns',portion:'1 side (est.)',cal:200,prot:2,carb:25,fat:10},
+        {name:'Toast',portion:'1 slice (est.)',cal:100,prot:3,carb:18,fat:1},
       ]},
-      { id: 'lunch', title: 'Lunch', time: 'Noon–1 PM', dot: 'dot-lunch', items: [
-        {name:'Meal Prep Bowl (Bourbon Chicken)',portion:'1 container',cal:0,prot:0,carb:0,fat:0},
-        {name:'  — Bourbon Chicken cubes',portion:'125g',cal:230,prot:35,carb:8,fat:5},
-        {name:'  — Quinoa & Brown Rice (Simply Nature)',portion:'100g',cal:179,prot:4,carb:33,fat:3},
-        {name:'  — Aldi Asian Medley Veggies',portion:'68g',cal:35,prot:2,carb:6,fat:0},
-        {name:'Orange',portion:'1 medium',cal:62,prot:1,carb:15,fat:0},
-        {name:'Spring Water (Aldi)',portion:'1 bottle',cal:0,prot:0,carb:0,fat:0},
+      { id: 'lunch', title: 'Lunch', time: '1 PM', dot: 'dot-lunch', items: [
+        {name:'Shrimp',portion:'7 shrimp (est.)',cal:100,prot:20,carb:0,fat:1},
+        {name:'Rice Pilaf',portion:'1 cup (est.)',cal:200,prot:4,carb:40,fat:6},
       ]},
-      { id: 'dinner', title: 'Dinner', time: '~7 PM', dot: 'dot-dinner', items: [
-        {name:'Bourbon Chicken',portion:'4 oz (113g)',cal:185,prot:28,carb:6,fat:4},
-        {name:'Jasmine Rice',portion:'3.5 oz (99g)',cal:128,prot:3,carb:28,fat:0},
-        {name:'Aldi Asian Medley Veggies',portion:'2.5 oz (71g)',cal:36,prot:2,carb:6,fat:0},
-        {name:'Red Baron Supreme Frozen Pizza (half)',portion:'½ pizza',cal:760,prot:32,carb:84,fat:32},
+      { id: 'dinner', title: 'Dinner (Longhorn)', time: '7 PM', dot: 'dot-dinner', items: [
+        {name:'Spinach Dip',portion:'½ order (est.)',cal:350,prot:10,carb:12,fat:28},
+      ]},
+      { id: 'snack', title: 'Drinks & Meds', time: 'Evening', dot: 'dot-snack', items: [
+        {name:'Starbucks Medicine Ball Tea (small, honey)',portion:'1 small',cal:100,prot:0,carb:25,fat:0},
+        {name:'Coricidin HBP (cold medicine)',portion:'1 dose (sugar-free)',cal:5,prot:0,carb:0,fat:0},
       ]},
     ],
-    note: {type:'green', title:'🚶 Tuesday Movement', text:'12-min walk around work campus + 5-min flat walking pad at home. Consistent movement — keep stacking it.'},
+    note: {type:'green', title:'🍽️ Tuesday', text:'Breakfast, lunch, dinner and evening tea and medicine logged. No movement logged yet.'},
   },
   wed: {
     label: 'Wed', isPrep: false,
@@ -653,7 +651,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261214-5';
+const PLAN_VERSION = '20261215-1';
 
 // Load from localStorage
 function loadState() {
