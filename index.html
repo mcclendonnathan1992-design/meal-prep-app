@@ -528,9 +528,22 @@ const DEFAULT_PLAN = {
   wed: {
     label: 'Wed', isPrep: false,
     meals: [
-      { id: 'break', title: 'Breakfast', time: '~8 AM', dot: 'dot-break', items: [
+      { id: 'break', title: 'Breakfast', time: '10:45 AM', dot: 'dot-break', items: [
+        {name:'Fasted until 10:45 AM',portion:'none',cal:0,prot:0,carb:0,fat:0},
       ]},
-      { id: 'lunch', title: 'Lunch', time: '12 PM', dot: 'dot-lunch', items: [
+      { id: 'lunch', title: 'Lunch (Homemade Salad)', time: '12 PM', dot: 'dot-lunch', items: [
+        {name:'Mixed Greens',portion:'2 cups (est.)',cal:10,prot:1,carb:2,fat:0},
+        {name:'Grilled Chicken Breast',portion:'4 oz (est.)',cal:185,prot:35,carb:0,fat:4},
+        {name:'Tomato',portion:'½ cup (est.)',cal:15,prot:1,carb:4,fat:0},
+        {name:'Feta Cheese',portion:'1 oz (est.)',cal:75,prot:4,carb:1,fat:6},
+        {name:'Italian Dressing',portion:'3 tbsp (est.)',cal:150,prot:0,carb:3,fat:15},
+      ]},
+      { id: 'snack', title: 'Snacks', time: 'Afternoon', dot: 'dot-snack', items: [
+        {name:'Wegmans Glazed Yeast Donuts',portion:'2 (est.)',cal:520,prot:8,carb:60,fat:28},
+        {name:'Wegmans Pecan Maple Crunch Cereal',portion:'1 bowl (est.)',cal:220,prot:4,carb:38,fat:6},
+        {name:'  — Whole Milk',portion:'1 cup',cal:150,prot:8,carb:12,fat:8},
+        {name:'  — Oat Milk',portion:'1 cup',cal:120,prot:3,carb:16,fat:5},
+        {name:'Cheetos Puffs White Cheddar',portion:'2 servings (est.)',cal:320,prot:4,carb:30,fat:20},
       ]},
       { id: 'dinner', title: 'Dinner', time: '7 PM', dot: 'dot-dinner', items: [
       ]},
@@ -638,7 +651,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261216-1';
+const PLAN_VERSION = '20261216-2';
 
 // Load from localStorage
 function loadState() {
