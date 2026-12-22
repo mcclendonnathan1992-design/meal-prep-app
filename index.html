@@ -510,6 +510,9 @@ const DEFAULT_PLAN = {
         {name:'Water',portion:'16 oz',cal:0,prot:0,carb:0,fat:0},
       ]},
       { id: 'lunch', title: 'Lunch', time: '12 PM', dot: 'dot-lunch', items: [
+        {name:'Wegmans Hot Bar — Skinless Buffalo Wings',portion:'7 wings (est.)',cal:400,prot:38,carb:3,fat:25},
+        {name:'Wegmans Hot Bar — Veggie Lo Mein Noodles',portion:'0.2 lb (3.2 oz)',cal:125,prot:3,carb:18,fat:5},
+        {name:'Wegmans Hot Bar — Broccoli',portion:'0.2 lb (3.2 oz)',cal:60,prot:3,carb:7,fat:3},
       ]},
       { id: 'dinner', title: 'Dinner', time: '7 PM', dot: 'dot-dinner', items: [
       ]},
@@ -614,7 +617,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261222-1';
+const PLAN_VERSION = '20261222-2';
 
 // Load from localStorage
 function loadState() {
