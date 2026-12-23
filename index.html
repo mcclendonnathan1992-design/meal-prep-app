@@ -522,27 +522,27 @@ const DEFAULT_PLAN = {
   wed: {
     label: 'Wed', isPrep: false,
     meals: [
-      { id: 'break', title: 'Breakfast', time: '10:45 AM', dot: 'dot-break', items: [
-        {name:'Fasted until 10:45 AM',portion:'none',cal:0,prot:0,carb:0,fat:0},
+      { id: 'break', title: 'Breakfast', time: '~8 AM', dot: 'dot-break', items: [
+        {name:'Ground Turkey & Rice Meal Prep Bowl',portion:'1 bowl (est.)',cal:450,prot:44,carb:33,fat:15},
       ]},
-      { id: 'lunch', title: 'Lunch (Homemade Salad)', time: '12 PM', dot: 'dot-lunch', items: [
-        {name:'Mixed Greens',portion:'2 cups (est.)',cal:10,prot:1,carb:2,fat:0},
-        {name:'Grilled Chicken Breast',portion:'4 oz (est.)',cal:185,prot:35,carb:0,fat:4},
-        {name:'Tomato',portion:'½ cup (est.)',cal:15,prot:1,carb:4,fat:0},
-        {name:'Feta Cheese',portion:'1 oz (est.)',cal:75,prot:4,carb:1,fat:6},
-        {name:'Italian Dressing',portion:'3 tbsp (est.)',cal:150,prot:0,carb:3,fat:15},
+      { id: 'lunch', title: 'Lunch', time: '12 PM', dot: 'dot-lunch', items: [
+        {name:'Chicken Pad Thai',portion:'1 restaurant order (est.)',cal:900,prot:40,carb:110,fat:32},
+        {name:'Seagram\'s Ginger Ale',portion:'12 oz (est.)',cal:140,prot:0,carb:36,fat:0},
       ]},
-      { id: 'snack', title: 'Snacks', time: 'Afternoon', dot: 'dot-snack', items: [
-        {name:'Wegmans Glazed Yeast Donuts',portion:'2 (est.)',cal:520,prot:8,carb:60,fat:28},
-        {name:'Wegmans Pecan Maple Crunch Cereal',portion:'1 bowl (est.)',cal:220,prot:4,carb:38,fat:6},
-        {name:'  — Whole Milk',portion:'1 cup',cal:150,prot:8,carb:12,fat:8},
-        {name:'  — Oat Milk',portion:'1 cup',cal:120,prot:3,carb:16,fat:5},
-        {name:'Cheetos Puffs White Cheddar',portion:'2 servings (est.)',cal:320,prot:4,carb:30,fat:20},
+      { id: 'snack', title: 'Afternoon Snack', time: '3 PM', dot: 'dot-snack', items: [
+        {name:'Pepperoni Pizza',portion:'2 slices (est.)',cal:600,prot:24,carb:68,fat:26},
+        {name:'Grape Bubly Sparkling Water',portion:'1 can',cal:0,prot:0,carb:0,fat:0},
       ]},
-      { id: 'dinner', title: 'Dinner', time: '7 PM', dot: 'dot-dinner', items: [
+      { id: 'dinner', title: 'Dinner (Outback)', time: '7 PM', dot: 'dot-dinner', items: [
+        {name:'Outback Double Cheeseburger',portion:'½ burger (est.)',cal:650,prot:35,carb:25,fat:45},
+        {name:'Carrot Cake',portion:'¾ slice (est.)',cal:650,prot:6,carb:80,fat:35},
+      ]},
+      { id: 'snack2', title: 'Other', time: 'Evening', dot: 'dot-snack', items: [
+        {name:'Wegmans Greek Yogurt',portion:'3 containers (est.)',cal:360,prot:39,carb:48,fat:0},
+        {name:'Nectar Apple Juice',portion:'about 1 cup (est.)',cal:120,prot:0,carb:29,fat:0},
       ]},
     ],
-    note: {type:'green', title:'🚶 Wednesday Movement', text:'7-min flat walk at home, last 2 min farmer walk with 25 lb dumbbell each hand, plus 10 hammer curls while walking.'},
+    note: {type:'red', title:'Wednesday', text:'Heavy day, mostly restaurant food. No exercise logged.'},
   },
   thu: {
     label: 'Thu', isPrep: false,
@@ -617,7 +617,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261222-2';
+const PLAN_VERSION = '20261223-1';
 
 // Load from localStorage
 function loadState() {
