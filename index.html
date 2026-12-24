@@ -551,9 +551,16 @@ const DEFAULT_PLAN = {
         {name:'Wegmans Peanut Butter Chocolate Cereal',portion:'1 bowl (~1.5 cups, est.)',cal:250,prot:5,carb:45,fat:6},
         {name:'Whole Milk',portion:'1 cup (est.)',cal:150,prot:8,carb:12,fat:8},
       ]},
-      { id: 'lunch', title: 'Lunch', time: '12 PM', dot: 'dot-lunch', items: [
+      { id: 'lunch', title: 'Snacks', time: 'Midday', dot: 'dot-snack', items: [
+        {name:'Wegmans Cherry Greek Yogurt',portion:'2 containers (est.)',cal:240,prot:26,carb:30,fat:0},
+        {name:'Yogurt Tubes',portion:'2 tubes (est.)',cal:100,prot:2,carb:18,fat:2},
       ]},
-      { id: 'dinner', title: 'Dinner', time: '7 PM', dot: 'dot-dinner', items: [
+      { id: 'dinner', title: 'Dinner', time: '5 PM', dot: 'dot-dinner', items: [
+        {name:'Homemade Lasagna (beef, pork, ricotta, mozzarella)',portion:'2 x 6.5 oz = 13 oz (est.)',cal:760,prot:44,carb:60,fat:40},
+      ]},
+      { id: 'drinks', title: 'Drinks', time: 'All day', dot: 'dot-snack', items: [
+        {name:'Water',portion:'2 bottles',cal:0,prot:0,carb:0,fat:0},
+        {name:'Aldi Frost Sports Drink',portion:'2 bottles (est. ~130 each)',cal:260,prot:0,carb:64,fat:0},
       ]},
     ],
     note: {type:'green', title:'🚶 Thursday Movement', text:'12-min incline walk at 1.9 mph (~7% incline).'},
@@ -601,7 +608,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261224-1';
+const PLAN_VERSION = '20261224-2';
 
 // Load from localStorage
 function loadState() {
