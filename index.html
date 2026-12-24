@@ -560,7 +560,7 @@ const DEFAULT_PLAN = {
       ]},
       { id: 'drinks', title: 'Drinks', time: 'All day', dot: 'dot-snack', items: [
         {name:'Water',portion:'2 bottles',cal:0,prot:0,carb:0,fat:0},
-        {name:'Aldi Frost Sports Drink',portion:'2 bottles (est. ~130 each)',cal:260,prot:0,carb:64,fat:0},
+        {name:'Aldi Frost (zero sugar, label)',portion:'2 bottles (503 mL each)',cal:10,prot:0,carb:4,fat:0},
       ]},
     ],
     note: {type:'green', title:'🚶 Thursday Movement', text:'12-min incline walk at 1.9 mph (~7% incline).'},
@@ -608,7 +608,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261224-2';
+const PLAN_VERSION = '20261224-3';
 
 // Load from localStorage
 function loadState() {
