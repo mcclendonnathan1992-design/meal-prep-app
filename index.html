@@ -568,17 +568,20 @@ const DEFAULT_PLAN = {
   fri: {
     label: 'Fri', isPrep: false,
     meals: [
-      { id: 'break', title: 'Breakfast (Burger King)', time: '~9 AM', dot: 'dot-break', items: [
-        {name:'Sausage, Egg & Cheese Croissant',portion:'1 (est.)',cal:580,prot:22,carb:34,fat:40},
-        {name:'Small Hash Brown',portion:'1 small (est.)',cal:170,prot:1,carb:16,fat:10},
-        {name:'Small Orange Juice',portion:'1 small (est.)',cal:170,prot:2,carb:41,fat:0},
+      { id: 'break', title: 'Breakfast', time: '~9 AM', dot: 'dot-break', items: [
+        {name:'Homemade Lasagna (leftover)',portion:'8 oz (est.)',cal:468,prot:27,carb:37,fat:25},
       ]},
-      { id: 'lunch', title: 'Lunch', time: '12 PM', dot: 'dot-lunch', items: [
+      { id: 'snack', title: 'Snack', time: '11 AM', dot: 'dot-snack', items: [
+        {name:'Wegmans Reese\'s-Style Puffs Cereal',portion:'1 bowl (~1.5 cups, est.)',cal:225,prot:5,carb:40,fat:5},
+        {name:'  — Whole Milk',portion:'1 cup (est.)',cal:150,prot:8,carb:12,fat:8},
+      ]},
+      { id: 'lunch', title: 'Lunch', time: '1 PM', dot: 'dot-lunch', items: [
+        {name:'Homemade Lasagna (leftover)',portion:'10 oz (est.)',cal:585,prot:34,carb:46,fat:31},
       ]},
       { id: 'dinner', title: 'Dinner', time: '7 PM', dot: 'dot-dinner', items: [
       ]},
     ],
-    note: {type:'green', title:'🚶 Friday Movement', text:'15-min walk around work campus (est. ~2 mph).'},
+    note: {type:'green', title:'🏋️ Friday Movement', text:'10-min incline walk at 2 mph (~7%), 3-min flat at 2.5 mph, 3x10 dumbbell curls, 3x10 overhead press.'},
   },
   sat: {
     label: 'Sat', isPrep: false,
@@ -608,7 +611,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261224-3';
+const PLAN_VERSION = '20261225-1';
 
 // Load from localStorage
 function loadState() {
