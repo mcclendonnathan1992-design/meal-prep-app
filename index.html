@@ -594,11 +594,17 @@ const DEFAULT_PLAN = {
         {name:'Homemade Lasagna (leftover, finished it off)',portion:'10 oz (est.)',cal:585,prot:34,carb:46,fat:31},
       ]},
       { id: 'lunch', title: 'Lunch', time: '1 PM', dot: 'dot-lunch', items: [
+        {name:'Thai Fried Rice with Chicken',portion:'1 restaurant plate (est.)',cal:850,prot:28,carb:110,fat:32},
+        {name:'Crab Rangoons',portion:'2 pieces (est.)',cal:190,prot:5,carb:20,fat:10},
+        {name:'Fried Banana',portion:'½ banana (est.)',cal:130,prot:1,carb:20,fat:6},
+        {name:'  — Vanilla Ice Cream',portion:'~½ cup (est.)',cal:140,prot:2,carb:16,fat:7},
       ]},
-      { id: 'dinner', title: 'Dinner', time: '7 PM', dot: 'dot-dinner', items: [
+      { id: 'dinner', title: 'Night Dessert', time: '8 PM', dot: 'dot-dinner', items: [
+        {name:'Subway Double Chocolate Chip Cookies',portion:'3 cookies',cal:630,prot:6,carb:90,fat:30},
+        {name:'Vanilla Ice Cream',portion:'4 oz (est.)',cal:230,prot:4,carb:26,fat:12},
       ]},
     ],
-    note: {type:'green', title:'🚶 Saturday Movement', text:'10-min incline walk at 2 mph (~7%). Right after: BP 135/70, pulse 112. Felt really good.'},
+    note: {type:'green', title:'🚶 Saturday Movement', text:'AM: 10-min incline walk at 2 mph (~7%), BP 135/70, pulse 112 right after. PM: 8-min incline walk at 2 mph (~7%), stopped when lower back started hurting.'},
   },
 };
 
@@ -616,7 +622,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261226-1';
+const PLAN_VERSION = '20261226-2';
 
 // Load from localStorage
 function loadState() {
