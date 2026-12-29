@@ -500,19 +500,20 @@ const DEFAULT_PLAN = {
   tue: {
     label: 'Tue', isPrep: false,
     meals: [
-      { id: 'break', title: 'Breakfast', time: '~8 AM', dot: 'dot-break', items: [
-        {name:'Mrs. Freshley\'s Honey Bun',portion:'1 (est.)',cal:430,prot:4,carb:55,fat:22},
-        {name:'Water',portion:'16 oz',cal:0,prot:0,carb:0,fat:0},
+      { id: 'break', title: 'Breakfast', time: '~9 AM', dot: 'dot-break', items: [
+        {name:'Scrambled Eggs',portion:'3 eggs, light butter/oil (est.)',cal:250,prot:19,carb:2,fat:19},
+        {name:'Ezekiel Toast',portion:'2 slices',cal:160,prot:8,carb:30,fat:1},
+        {name:'Jelly',portion:'~1 tbsp (est.)',cal:50,prot:0,carb:13,fat:0},
       ]},
-      { id: 'lunch', title: 'Lunch (Wegmans Hot Bar)', time: '12 PM', dot: 'dot-lunch', items: [
-        {name:'No-Flour Buffalo Wings',portion:'7 wings (est.)',cal:630,prot:46,carb:3,fat:45},
-        {name:'Lo Mein Veggie Noodles',portion:'0.2 lb',cal:140,prot:4,carb:20,fat:5},
-        {name:'Broccoli',portion:'0.2 lb',cal:50,prot:3,carb:7,fat:2},
+      { id: 'lunch', title: 'Lunch', time: '12:30 PM', dot: 'dot-lunch', items: [
+        {name:'Ribeye Steak',portion:'8 oz cooked (est.)',cal:660,prot:61,carb:0,fat:45},
+        {name:'Sauteed Onions',portion:'~½ cup with oil (est.)',cal:70,prot:1,carb:8,fat:4},
+        {name:'White Rice',portion:'4 oz cooked (est.)',cal:147,prot:3,carb:32,fat:0},
       ]},
       { id: 'dinner', title: 'Dinner', time: '7 PM', dot: 'dot-dinner', items: [
       ]},
     ],
-    note: {type:'green', title:'🚶 Tuesday Movement', text:'15-min outdoor walk around work complex (est. ~2.5 mph).'},
+    note: {type:'green', title:'Tuesday', text:'No exercise logged yet. Ribeye assumed 8 oz cooked (about 500 cal if 8 oz raw); rice assumed cooked.'},
   },
   wed: {
     label: 'Wed', isPrep: false,
@@ -617,7 +618,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261228-3';
+const PLAN_VERSION = '20261229-1';
 
 // Load from localStorage
 function loadState() {
