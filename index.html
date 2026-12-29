@@ -506,14 +506,14 @@ const DEFAULT_PLAN = {
         {name:'Jelly',portion:'~1 tbsp (est.)',cal:50,prot:0,carb:13,fat:0},
       ]},
       { id: 'lunch', title: 'Lunch', time: '12:30 PM', dot: 'dot-lunch', items: [
-        {name:'Ribeye Steak',portion:'8 oz cooked (est.)',cal:660,prot:61,carb:0,fat:45},
+        {name:'Ribeye Steak',portion:'8 oz raw (~6 oz cooked)',cal:500,prot:46,carb:0,fat:34},
         {name:'Sauteed Onions',portion:'~½ cup with oil (est.)',cal:70,prot:1,carb:8,fat:4},
         {name:'White Rice',portion:'4 oz cooked (est.)',cal:147,prot:3,carb:32,fat:0},
       ]},
       { id: 'dinner', title: 'Dinner', time: '7 PM', dot: 'dot-dinner', items: [
       ]},
     ],
-    note: {type:'green', title:'Tuesday', text:'No exercise logged yet. Ribeye assumed 8 oz cooked (about 500 cal if 8 oz raw); rice assumed cooked.'},
+    note: {type:'green', title:'Tuesday', text:'No exercise logged yet. Ribeye weighed 8 oz raw; rice assumed cooked.'},
   },
   wed: {
     label: 'Wed', isPrep: false,
@@ -618,7 +618,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261229-1';
+const PLAN_VERSION = '20261229-2';
 
 // Load from localStorage
 function loadState() {
