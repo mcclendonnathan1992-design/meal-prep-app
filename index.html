@@ -518,27 +518,32 @@ const DEFAULT_PLAN = {
   wed: {
     label: 'Wed', isPrep: false,
     meals: [
-      { id: 'break', title: 'Breakfast', time: '~8 AM', dot: 'dot-break', items: [
-        {name:'Ground Turkey & Rice Meal Prep Bowl',portion:'1 bowl (est.)',cal:450,prot:44,carb:33,fat:15},
+      { id: 'break', title: 'Breakfast', time: '~9 AM', dot: 'dot-break', items: [
+        {name:'Pepperoni',portion:'3 slices (est.)',cal:70,prot:3,carb:0,fat:6},
+        {name:'Prosciutto',portion:'2 slices (est.)',cal:70,prot:8,carb:0,fat:4},
+        {name:'Pepper Crusted Salami',portion:'3 slices (est.)',cal:110,prot:6,carb:1,fat:9},
+        {name:'Garlic Pita Chips',portion:'1 serving (~1 oz)',cal:130,prot:3,carb:20,fat:5},
       ]},
-      { id: 'lunch', title: 'Lunch', time: '12 PM', dot: 'dot-lunch', items: [
-        {name:'Chicken Pad Thai',portion:'1 restaurant order (est.)',cal:900,prot:40,carb:110,fat:32},
-        {name:'Seagram\'s Ginger Ale',portion:'12 oz (est.)',cal:140,prot:0,carb:36,fat:0},
+      { id: 'lunch', title: 'Lunch (CAVA Lamb Bowl)', time: '12 PM', dot: 'dot-lunch', items: [
+        {name:'Brown Rice',portion:'1 scoop (est.)',cal:170,prot:4,carb:34,fat:2},
+        {name:'Mixed Greens',portion:'1 serving',cal:10,prot:1,carb:2,fat:0},
+        {name:'Tomato Salad',portion:'1 scoop (est.)',cal:30,prot:1,carb:5,fat:1},
+        {name:'Pico de Gallo',portion:'1 scoop (est.)',cal:20,prot:1,carb:4,fat:0},
+        {name:'Olives',portion:'1 scoop (est.)',cal:35,prot:0,carb:2,fat:3},
+        {name:'Spicy Lamb Meatballs',portion:'4 (est.)',cal:340,prot:20,carb:8,fat:26},
+        {name:'Tzatziki',portion:'2 scoops (est.)',cal:70,prot:3,carb:4,fat:5},
+        {name:'Harissa',portion:'1 scoop (est.)',cal:20,prot:0,carb:3,fat:1},
       ]},
-      { id: 'snack', title: 'Afternoon Snack', time: '3 PM', dot: 'dot-snack', items: [
-        {name:'Pepperoni Pizza',portion:'2 slices (est.)',cal:600,prot:24,carb:68,fat:26},
-        {name:'Grape Bubly Sparkling Water',portion:'1 can',cal:0,prot:0,carb:0,fat:0},
+      { id: 'snack', title: 'Snack', time: 'Afternoon', dot: 'dot-snack', items: [
+        {name:'Mrs. Freshley\'s Honey Bun',portion:'1',cal:430,prot:4,carb:62,fat:18},
       ]},
-      { id: 'dinner', title: 'Dinner (Outback)', time: '7 PM', dot: 'dot-dinner', items: [
-        {name:'Outback Double Cheeseburger',portion:'½ burger (est.)',cal:650,prot:35,carb:25,fat:45},
-        {name:'Carrot Cake',portion:'¾ slice (est.)',cal:650,prot:6,carb:80,fat:35},
-      ]},
-      { id: 'snack2', title: 'Other', time: 'Evening', dot: 'dot-snack', items: [
-        {name:'Wegmans Greek Yogurt',portion:'3 containers (est.)',cal:360,prot:39,carb:48,fat:0},
-        {name:'Nectar Apple Juice',portion:'about 1 cup (est.)',cal:120,prot:0,carb:29,fat:0},
+      { id: 'dinner', title: 'Dinner (Sushi / Hibachi)', time: '7 PM', dot: 'dot-dinner', items: [
+        {name:'Volcano Sushi Rolls',portion:'2 rolls (est.)',cal:900,prot:24,carb:90,fat:40},
+        {name:'Chicken Hibachi',portion:'small plate (est.)',cal:600,prot:30,carb:70,fat:22},
+        {name:'Crab Rangoons',portion:'4 pieces (est.)',cal:380,prot:10,carb:40,fat:20},
       ]},
     ],
-    note: {type:'red', title:'Wednesday', text:'Heavy day, mostly restaurant food. No exercise logged.'},
+    note: {type:'green', title:'🚶 Wednesday Movement', text:'15-min walk around the work complex (pace not given, assumed ~2.5 mph flat) plus 4-min incline power walk at 8%, 2.8 mph.'},
   },
   thu: {
     label: 'Thu', isPrep: false,
@@ -618,7 +623,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20261229-2';
+const PLAN_VERSION = '20261230-1';
 
 // Load from localStorage
 function loadState() {
