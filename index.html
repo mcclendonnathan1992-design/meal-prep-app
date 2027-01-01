@@ -573,7 +573,12 @@ const DEFAULT_PLAN = {
         {name:'Beef Sausage',portion:'10 oz (est.)',cal:910,prot:40,carb:3,fat:80},
         {name:'Scrambled Eggs',portion:'3 eggs, light butter/oil (est.)',cal:250,prot:19,carb:2,fat:19},
       ]},
-      { id: 'lunch', title: 'Lunch', time: '1 PM', dot: 'dot-lunch', items: [
+      { id: 'lunch', title: 'Lunch (Chick-fil-A)', time: '3 PM', dot: 'dot-lunch', items: [
+        {name:'Grilled Chicken Nuggets',portion:'12 count',cal:200,prot:38,carb:4,fat:4},
+        {name:'Market Salad with Grilled Chicken',portion:'1 salad (est.)',cal:340,prot:28,carb:24,fat:16},
+        {name:'Apple Cider Vinaigrette',portion:'1 packet (est.)',cal:140,prot:1,carb:12,fat:10},
+        {name:'Chocolate Chunk Cookie',portion:'1 cookie (est.)',cal:370,prot:4,carb:45,fat:19},
+        {name:'Wendy\'s Lemonade',portion:'small (est.)',cal:180,prot:0,carb:44,fat:0},
       ]},
       { id: 'dinner', title: 'Dinner', time: '7 PM', dot: 'dot-dinner', items: [
       ]},
@@ -615,7 +620,7 @@ let aiHistory = [];
 // Bump PLAN_VERSION whenever the built-in plan data is updated in code.
 // A browser-saved copy is only used if it was saved against the same version,
 // so new logged meals always show up instead of an old saved copy.
-const PLAN_VERSION = '20270101-1';
+const PLAN_VERSION = '20270101-2';
 
 // Load from localStorage
 function loadState() {
